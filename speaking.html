@@ -1,0 +1,1565 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>English Speaking Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#edf2f0; --surface:#ffffff; --surface2:#f4f7f5; --ink:#15211d; --ink2:#4c5d57;
+        --line:#d5dfdb; --teal:#0d7a68; --teal-soft:#dff0ec; --indigo:#3d4fc4; --indigo-soft:#e2e6fb;
+        --coral:#d94f26; --amber:#b97a0c; --bubble:#e8f2ef; --shadow:0 1px 3px rgba(21,33,29,.08);
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1514; --surface:#182120; --surface2:#1f2a28; --ink:#e9f1ee; --ink2:#a7bab4;
+          --line:#2c3a37; --teal:#3ec2ab; --teal-soft:#173832; --indigo:#93a2ff; --indigo-soft:#232a52;
+          --coral:#ff8a63; --amber:#e5b354; --bubble:#1d2f2b; --shadow:0 1px 3px rgba(0,0,0,.4);
+        }
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{ margin:0; background:var(--bg); color:var(--ink);
+        font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+        font-size:16px; line-height:1.55; }
+      .en{ font-family:"Manrope","Noto Sans TC",system-ui,sans-serif; }
+      .wrap{ max-width:1060px; margin:0 auto; padding:20px 16px 48px; }
+
+      /* ---------- today header ---------- */
+      .today-head{ background:var(--surface); border:1px solid var(--line); border-radius:18px;
+        padding:20px 20px 16px; box-shadow:var(--shadow); }
+      .date-row{ display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 14px; }
+      .date-big{ font-family:"Manrope",sans-serif; font-weight:800; font-size:clamp(26px,5vw,38px); letter-spacing:.2px; }
+      .date-sub{ color:var(--ink2); font-size:15px; }
+      .today-count{ margin:10px 0 4px; font-size:17px; }
+      .today-count b{ font-family:"Manrope",sans-serif; font-size:26px; color:var(--teal); padding:0 2px; }
+      .count-break{ color:var(--ink2); font-size:14.5px; }
+      .day-nav{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:14px; }
+      .day-nav .spacer{ flex:1; }
+      .viewing{ font-size:14px; color:var(--ink2); }
+      .viewing b{ color:var(--coral); }
+      .bank-note{ margin-top:12px; font-size:13.5px; color:var(--ink2); border-top:1px dashed var(--line); padding-top:10px; }
+
+      button{ font:inherit; cursor:pointer; border-radius:10px; border:1px solid var(--line);
+        background:var(--surface); color:var(--ink); padding:8px 14px; }
+      button:hover{ border-color:var(--teal); }
+      button:disabled{ opacity:.45; cursor:default; }
+      button.primary{ background:var(--teal); border-color:var(--teal); color:#fff; font-weight:700; }
+      @media (prefers-color-scheme: dark){ button.primary{ color:#0b1512; } }
+      button.ghost{ background:var(--surface2); }
+      button.small{ padding:5px 10px; font-size:14px; min-height:2rem; }
+
+      /* ---------- tabs ---------- */
+      .tabs{ display:flex; gap:8px; margin:18px 0 14px; flex-wrap:wrap; position:sticky; top:0; z-index:5;
+        background:var(--bg); padding:8px 0; }
+      .tabs button{ font-weight:700; padding:10px 16px; border-radius:999px; }
+      .tabs button.on{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+      .tabs .n{ font-family:"Manrope",sans-serif; font-size:13px; opacity:.75; margin-left:4px; }
+
+      /* ---------- word cards ---------- */
+      .toolbar{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
+      .toolbar .hint{ color:var(--ink2); font-size:14px; }
+      .word-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(225px,1fr)); gap:10px; }
+      .wcard{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 14px 12px; box-shadow:var(--shadow); }
+      .wcard .w{ font-family:"Manrope",sans-serif; font-weight:800; font-size:21px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
+      .wcard .ipa{ color:var(--teal); font-size:14px; font-weight:700; }
+      .wcard .zh{ font-size:16px; margin-top:2px; }
+      .wcard .ex{ color:var(--ink2); font-size:14px; margin-top:6px; }
+      .wcard .row{ display:flex; gap:6px; margin-top:10px; }
+      .wcard .row button{ flex:1; font-size:13.5px; padding:6px 4px; }
+      .hide-zh .wcard .zh, .hide-zh .wcard .ex-zh{ visibility:hidden; }
+      .wcard .tag{ font-size:11.5px; color:var(--ink2); border:1px solid var(--line); border-radius:999px; padding:1px 8px; }
+
+      /* ---------- scenario list ---------- */
+      .scene-group-title{ font-size:18px; font-weight:700; margin:18px 0 4px; display:flex; align-items:center; gap:8px; }
+      .dot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+      .dot.iv{ background:var(--indigo); } .dot.dy{ background:var(--teal); }
+      .scene-group-sub{ color:var(--ink2); font-size:14px; margin:0 0 10px; }
+      .scene-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
+      .scard{ text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:14px;
+        padding:14px; box-shadow:var(--shadow); display:block; width:100%; }
+      .scard:hover{ border-color:var(--teal); }
+      .scard .t-en{ font-family:"Manrope",sans-serif; font-weight:800; font-size:16.5px; }
+      .scard .t-zh{ color:var(--ink2); font-size:14px; margin-top:2px; }
+      .scard .open{ color:var(--ink2); font-size:13.5px; margin-top:8px; font-style:italic; }
+      .scard .go{ margin-top:10px; font-size:13.5px; font-weight:700; color:var(--teal); }
+      .scard.done{ border-color:var(--teal); }
+      .scard.done .go{ color:var(--teal); }
+
+      /* ---------- chat ---------- */
+      .chat-head{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px; }
+      .chat-title{ font-weight:700; font-size:17px; }
+      .chat-title .en{ font-weight:800; }
+      .chat-box{ background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow);
+        display:flex; flex-direction:column; overflow:hidden; }
+      .msgs{ padding:16px 14px; display:flex; flex-direction:column; gap:12px; min-height:300px; max-height:56vh; overflow-y:auto; }
+      .msg{ max-width:82%; padding:10px 13px; border-radius:16px; font-size:15.5px; }
+      .msg .who{ font-size:12px; font-weight:700; letter-spacing:.4px; margin-bottom:3px; opacity:.75; }
+      .msg.partner{ background:var(--bubble); align-self:flex-start; border-bottom-left-radius:4px; }
+      .msg.user{ background:var(--teal); color:#fff; align-self:flex-end; border-bottom-right-radius:4px; }
+      @media (prefers-color-scheme: dark){ .msg.user{ color:#0b1512; } }
+      .msg .speak{ margin-top:6px; font-size:12.5px; padding:3px 9px; min-height:1.8rem; background:transparent; }
+      .msg.partner .speak{ border-color:var(--teal); color:var(--teal); }
+      .fix{ align-self:flex-end; max-width:82%; background:var(--surface2); border:1px dashed var(--amber);
+        border-radius:12px; padding:8px 12px; font-size:14px; }
+      .fix b{ color:var(--amber); }
+      .summary{ align-self:stretch; background:var(--surface2); border:1px solid var(--line); border-radius:14px; padding:14px; }
+      .summary h4{ margin:0 0 8px; font-size:15.5px; }
+      .phrase-chip{ display:inline-flex; align-items:center; gap:6px; margin:0 6px 8px 0; padding:7px 12px;
+        border-radius:999px; background:var(--surface); border:1px solid var(--line); font-size:14px; min-height:2.25rem; }
+      .hints{ padding:10px 14px 0; }
+      .hints .lbl{ font-size:13px; color:var(--ink2); margin-bottom:6px; }
+      .input-bar{ display:flex; gap:8px; padding:12px; border-top:1px solid var(--line); background:var(--surface); align-items:flex-end; }
+      .input-bar textarea{ flex:1; font:inherit; font-size:16px; border:1px solid var(--line); border-radius:12px;
+        padding:10px 12px; resize:none; background:var(--surface2); color:var(--ink); min-height:2.75rem; max-height:110px; }
+      .input-bar button{ min-height:2.75rem; }
+      #micBtn.listening{ background:var(--coral); border-color:var(--coral); color:#fff; animation:pulse 1.1s infinite; }
+      @keyframes pulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.06);} }
+      @media (prefers-reduced-motion: reduce){ #micBtn.listening{ animation:none; } }
+      .mic-note{ font-size:13px; color:var(--coral); padding:0 14px 10px; display:none; }
+      /* ---------- sound check ---------- */
+      .soundbar{ background:var(--surface); border:1px solid var(--line); border-radius:14px;
+        padding:12px 14px; margin-top:14px; box-shadow:var(--shadow); }
+      .soundbar-row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+      .sound-status{ font-size:14px; color:var(--ink2); flex:1; min-width:180px; }
+      .sound-status.ok{ color:var(--teal); font-weight:700; }
+      .sound-status.bad{ color:var(--coral); font-weight:700; }
+      .sound-help{ margin-top:10px; border-top:1px dashed var(--line); padding-top:10px; font-size:14px; }
+      .sound-help h4{ margin:0 0 6px; font-size:15px; }
+      .sound-help ol{ margin:0 0 8px; padding-left:22px; }
+      .sound-help li{ margin-bottom:4px; }
+      .diag-list{ list-style:none; margin:0 0 8px; padding:0; }
+      .diag-list li{ padding:3px 0; }
+      .diag-list .ok{ color:var(--teal); font-weight:700; }
+      .diag-list .bad{ color:var(--coral); font-weight:700; }
+      .empty-note{ color:var(--ink2); text-align:center; padding:34px 10px; }
+      .toggle{ display:inline-flex; align-items:center; gap:8px; font-size:14.5px; cursor:pointer; padding:8px 4px; min-height:2.25rem; }
+      .toggle input{ width:20px; height:20px; accent-color:var(--teal); }
+      footer{ margin-top:30px; color:var(--ink2); font-size:13px; text-align:center; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="today-head">
+        <div class="date-row">
+          <span class="date-big en" id="dateBig">—</span>
+          <span class="date-sub" id="dateSub">—</span>
+        </div>
+        <p class="today-count">今日 <b>100</b> 個新內容<span class="count-break" id="countBreak"></span></p>
+        <div class="day-nav">
+          <button id="prevDay" type="button">← 前一天</button>
+          <button id="nextDay" type="button" disabled>後一天 →</button>
+          <button id="todayBtn" type="button" class="ghost" disabled>回到今天</button>
+          <span class="spacer"></span>
+          <span class="viewing" id="viewing"></span>
+        </div>
+        <p class="bank-note" id="bankNote"></p>
+      </section>
+
+      <section class="soundbar" aria-label="聲音檢查">
+        <div class="soundbar-row">
+          <button type="button" class="primary" id="testSound">🔊 點我測試聲音</button>
+          <button type="button" class="ghost" id="testMic">🎤 測試麥克風</button>
+          <span class="sound-status" id="soundStatus">手機先點「測試聲音」，有聽到英文才算成功；沒聲音或麥克風沒反應，點下面看檢查步驟。</span>
+        </div>
+        <div class="sound-help" id="soundHelp" hidden>
+          <h4>檢查結果</h4>
+          <ul class="diag-list" id="diagList"></ul>
+          <h4>還是沒聲音？照順序檢查：</h4>
+          <ol>
+            <li>iPhone 左側的<strong>靜音開關</strong>要關掉（不要看到橘色），音量按到最大，再點一次測試。</li>
+            <li>如果在 App 裡面開啟，先<strong>複製網址改用 Safari 或 Chrome 瀏覽器打開</strong>——很多 App 內建瀏覽器會擋住朗讀和麥克風辨識，換瀏覽器通常就好了。</li>
+            <li>麥克風：到手機「設定」確認瀏覽器的麥克風權限有打開；講話時離手機近一點、一次講一整句。</li>
+            <li>都還是不行也沒關係：對話可以先用<strong>打字</strong>回答，單字和例句都有文字，練習效果一樣。</li>
+          </ol>
+        </div>
+        <div class="soundbar-row" style="margin-top:8px">
+          <button type="button" class="small ghost" id="toggleHelp">看檢查步驟</button>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="練習分區">
+        <button type="button" data-tab="words" class="on">今日單字<span class="n" id="wCount"></span></button>
+        <button type="button" data-tab="scenes">對話情境<span class="n" id="sCount"></span></button>
+        <button type="button" data-tab="chat">開始對話</button>
+      </nav>
+
+      <section id="tab-words">
+        <div class="toolbar">
+          <label class="toggle"><input type="checkbox" id="hideZh" /> 遮住中文，自己先猜</label>
+          <button type="button" class="small ghost" id="speakAllWords">🔊 連續朗讀今日單字</button>
+          <span class="hint">點 🔊 聽發音，先自己唸一次再對答案。</span>
+        </div>
+        <div class="word-grid" id="wordGrid"></div>
+      </section>
+
+      <section id="tab-scenes" hidden>
+        <h3 class="scene-group-title"><span class="dot iv"></span>面試情境 <span class="en" style="font-size:14px;color:var(--ink2)">Interview</span></h3>
+        <p class="scene-group-sub">青年百億計畫、研究所推甄、實習面試會遇到的問題。點一張卡就開始對話。</p>
+        <div class="scene-grid" id="ivGrid"></div>
+        <h3 class="scene-group-title"><span class="dot dy"></span>日常生活情境 <span class="en" style="font-size:14px;color:var(--ink2)">Daily Life</span></h3>
+        <p class="scene-group-sub">去加拿大生活真的會碰到的場景：點餐、問路、租房、看醫生、跟室友聊天。</p>
+        <div class="scene-grid" id="dyGrid"></div>
+      </section>
+
+      <section id="tab-chat" hidden>
+        <div class="chat-head">
+          <span class="chat-title" id="chatTitle">先選一個情境開始</span>
+          <span class="spacer" style="flex:1"></span>
+          <label class="toggle"><input type="checkbox" id="autoSpeak" checked /> 對方自動朗讀</label>
+          <button type="button" class="small ghost" id="randomScene">🎲 隨機抽今日情境</button>
+          <button type="button" class="small ghost" id="restartScene" disabled>↺ 重新開始</button>
+        </div>
+        <div class="chat-box">
+          <div class="msgs" id="msgs">
+            <div class="empty-note">從「對話情境」挑一張卡，或按「隨機抽今日情境」，<br/>對方會先開口，你用英文回答就能一路聊下去。</div>
+          </div>
+          <div class="hints" id="hints" hidden>
+            <div class="lbl">卡住的時候，點一句來用：</div>
+            <div id="hintChips"></div>
+          </div>
+          <div class="mic-note" id="micNote"></div>
+          <div class="input-bar">
+            <button type="button" id="micBtn" title="用說的回答" aria-label="用說的回答">🎤</button>
+            <textarea id="answer" rows="1" placeholder="用英文回答…（Enter 送出）" aria-label="用英文回答"></textarea>
+            <button type="button" id="sendBtn" class="primary">送出</button>
+          </div>
+        </div>
+      </section>
+
+      <footer>每天 00:00 自動換上新的一批：單字 10 天不重複、情境約一週輪完一輪，之後洗牌再來。用前一天按鈕可以回顧複習。</footer>
+    </main>
+
+    <script>
+    "use strict";
+    /* ================= 單字庫（720 個）：[英文, 音標, 中文, 例句] ================= */
+    const WORDS = [
+    /* 生活日常 · 家裡 */
+    ["wake up","weɪk ʌp","醒來","I wake up at six every morning."],
+    ["alarm","əˈlɑːm","鬧鐘","My alarm rings at six thirty."],
+    ["toothbrush","ˈtuːθ.brʌʃ","牙刷","I need a new toothbrush."],
+    ["towel","ˈtaʊ.əl","毛巾","Please hang the towel on the rack."],
+    ["shower","ˈʃaʊ.ɚ","淋浴","I take a shower before bed."],
+    ["soap","soʊp","肥皂","Wash your hands with soap."],
+    ["mirror","ˈmɪr.ɚ","鏡子","She looked at herself in the mirror."],
+    ["blanket","ˈblæŋ.kɪt","毯子","This blanket keeps me warm."],
+    ["pillow","ˈpɪl.oʊ","枕頭","I sleep with two pillows."],
+    ["curtain","ˈkɝː.tən","窗簾","Close the curtains, please."],
+    ["laundry","ˈlɑːn.dri","待洗衣物","I do laundry on Sundays."],
+    ["vacuum","ˈvæk.juːm","吸塵器；吸塵","He vacuums the floor every week."],
+    ["broom","bruːm","掃把","Use the broom to sweep the kitchen."],
+    ["trash","træʃ","垃圾","Take out the trash tonight."],
+    ["recycle","rɪˈsaɪ.kəl","回收","We recycle plastic bottles at home."],
+    ["key","kiː","鑰匙","I left my keys on the table."],
+    ["umbrella","ʌmˈbrel.ə","雨傘","Take an umbrella; it may rain."],
+    ["wallet","ˈwɑː.lɪt","錢包","My wallet is in my bag."],
+    ["backpack","ˈbæk.pæk","背包","Her backpack is full of books."],
+    ["charger","ˈtʃɑːr.dʒɚ","充電器","I forgot my phone charger."],
+    ["battery","ˈbæt̬.ɚ.i","電池","The battery is almost dead."],
+    ["remote","rɪˈmoʊt","遙控器","Pass me the TV remote."],
+    ["couch","kaʊtʃ","沙發","We sat on the couch and talked."],
+    ["stairs","steɚz","樓梯","Take the stairs to the third floor."],
+    ["elevator","ˈel.ə.veɪ.t̬ɚ","電梯","The elevator is out of order."],
+    ["balcony","ˈbæl.kə.ni","陽台","Plants grow well on the balcony."],
+    ["neighbor","ˈneɪ.bɚ","鄰居","Our neighbors are very friendly."],
+    ["landlord","ˈlænd.lɔːrd","房東","The landlord fixed the sink today."],
+    ["rent","rent","租金；租","The rent is due on the first."],
+    ["furniture","ˈfɝː.nɪ.tʃɚ","家具","The room has simple furniture."],
+    ["fridge","frɪdʒ","冰箱","Put the milk in the fridge."],
+    ["oven","ˈʌv.ən","烤箱","Bake the bread in the oven."],
+    ["stove","stoʊv","爐子","Turn off the stove after cooking."],
+    ["kettle","ˈket̬.əl","水壺","The kettle is boiling."],
+    ["plate","pleɪt","盤子","Put the food on a clean plate."],
+    ["bowl","boʊl","碗","She ate a bowl of soup."],
+    ["chopsticks","ˈtʃɑːp.stɪks","筷子","He is good with chopsticks."],
+    ["fork","fɔːrk","叉子","Use a fork for the salad."],
+    ["spoon","spuːn","湯匙","Stir the coffee with a spoon."],
+    ["napkin","ˈnæp.kɪn","餐巾紙","Wipe your mouth with a napkin."],
+    ["candle","ˈkæn.dəl","蠟燭","We lit a candle at dinner."],
+    ["match","mætʃ","火柴；比賽","Light the candle with a match."],
+    ["scissors","ˈsɪz.ɚz","剪刀","Cut the paper with scissors."],
+    ["tape","teɪp","膠帶","Seal the box with tape."],
+    ["glue","ɡluː","膠水","Glue the two pieces together."],
+    ["hammer","ˈhæm.ɚ","錘子","Hit the nail with a hammer."],
+    ["ladder","ˈlæd.ɚ","梯子","Climb the ladder carefully."],
+    ["bucket","ˈbʌk.ɪt","水桶","Fill the bucket with water."],
+    ["soap opera","soʊp ˈɑː.pɚ.ə","肥皂劇","My grandma watches soap operas."],
+    ["errand","ˈer.ənd","差事；雜務","I have a few errands to run."],
+    ["chore","tʃɔːr","家務","Cooking is my favorite chore."],
+    ["schedule","ˈskedʒ.uːl","行程表","Check your schedule for Friday."],
+    ["appointment","əˈpɔɪnt.mənt","預約；約會","I have a dentist appointment."],
+    ["deadline","ˈded.laɪn","截止日期","The deadline is next Monday."],
+    ["habit","ˈhæb.ɪt","習慣","Reading is a good habit."],
+    ["routine","ruːˈtiːn","日常作息","My morning routine starts at six."],
+    ["weekend","ˈwiːk.end","週末","We rest on the weekend."],
+    ["holiday","ˈhɑː.lə.deɪ","假期；節日","Christmas is a big holiday."],
+    ["celebrate","ˈsel.ə.breɪt","慶祝","We celebrate her birthday tonight."],
+    ["gift","ɡɪft","禮物","He gave me a birthday gift."],
+    /* 食物與飲料 */
+    ["breakfast","ˈbrek.fəst","早餐","Breakfast is my favorite meal."],
+    ["brunch","brʌntʃ","早午餐","We had brunch at eleven."],
+    ["snack","snæk","點心","I eat fruit as a snack."],
+    ["recipe","ˈres.ə.pi","食譜","Follow the recipe step by step."],
+    ["ingredient","ɪnˈɡriː.di.ənt","食材","Fresh ingredients taste better."],
+    ["flavor","ˈfleɪ.vɚ","味道；口味","This soup has a rich flavor."],
+    ["spicy","ˈspaɪ.si","辣的","This noodle soup is too spicy."],
+    ["sour","saʊr","酸的","The lemon tastes sour."],
+    ["bitter","ˈbɪt̬.ɚ","苦的","Black coffee tastes bitter."],
+    ["salty","ˈsɔːl.ti","鹹的","The fries are too salty."],
+    ["crispy","ˈkrɪs.pi","酥脆的","The chicken skin is crispy."],
+    ["juicy","ˈdʒuː.si","多汁的","This orange is sweet and juicy."],
+    ["fresh","freʃ","新鮮的","Fresh bread smells wonderful."],
+    ["frozen","ˈfroʊ.zən","冷凍的","Keep the fish frozen."],
+    ["boil","bɔɪl","煮沸","Boil the water first."],
+    ["fry","fraɪ","油炸；煎","Fry the eggs in a hot pan."],
+    ["bake","beɪk","烘烤","She bakes cookies on weekends."],
+    ["steam","stiːm","蒸","Steam the dumplings for ten minutes."],
+    ["slice","slaɪs","切片；一片","Cut a slice of cake for me."],
+    ["pour","pɔːr","倒；pour","Pour me a glass of water."],
+    ["stir","stɝː","攪拌","Stir the sauce slowly."],
+    ["taste","teɪst","品嚐；味道","Taste the soup before serving."],
+    ["delicious","dɪˈlɪʃ.əs","美味的","The dumplings were delicious."],
+    ["hungry","ˈhʌŋ.ɡri","餓的","I am hungry after the run."],
+    ["thirsty","ˈθɝː.sti","口渴的","We were thirsty after hiking."],
+    ["full","fʊl","飽的；滿的","I am full; no dessert for me."],
+    ["vegetable","ˈvedʒ.tə.bəl","蔬菜","Eat more green vegetables."],
+    ["carrot","ˈker.ət","胡蘿蔔","Rabbits love carrots."],
+    ["cabbage","ˈkæb.ɪdʒ","高麗菜","Add cabbage to the hot pot."],
+    ["mushroom","ˈmʌʃ.ruːm","蘑菇","Mushroom soup is my favorite."],
+    ["garlic","ˈɡɑːr.lɪk","大蒜","Garlic makes the dish smell great."],
+    ["onion","ˈʌn.jən","洋蔥","Chop the onion into small pieces."],
+    ["ginger","ˈdʒɪn.dʒɚ","薑","Ginger tea warms you up."],
+    ["peanut","ˈpiː.nʌt","花生","Some people are allergic to peanuts."],
+    ["noodle","ˈnuː.dəl","麵條","Beef noodles are famous in Taiwan."],
+    ["dumpling","ˈdʌm.plɪŋ","水餃","We made dumplings together."],
+    ["porridge","ˈpɔːr.ɪdʒ","粥","Rice porridge is easy to digest."],
+    ["sandwich","ˈsæn.wɪtʃ","三明治","I had a tuna sandwich."],
+    ["salad","ˈsæl.əd","沙拉","A fresh salad starts the meal."],
+    ["dessert","dɪˈzɝːt","甜點","Save room for dessert."],
+    ["yogurt","ˈjoʊ.ɡɚt","優格","Yogurt is good for breakfast."],
+    ["cheese","tʃiːz","起司","The pizza has extra cheese."],
+    ["butter","ˈbʌt̬.ɚ","奶油","Spread butter on the toast."],
+    ["honey","ˈhʌn.i","蜂蜜","Add honey to the tea."],
+    ["jam","dʒæm","果醬","Strawberry jam is sweet."],
+    ["cereal","ˈsɪr.i.əl","麥片","Kids eat cereal with milk."],
+    ["oatmeal","ˈoʊt.miːl","燕麥粥","Oatmeal keeps me full till lunch."],
+    ["coffee","ˈkɑː.fi","咖啡","I drink black coffee every morning."],
+    ["espresso","eˈspres.oʊ","濃縮咖啡","An espresso is strong and small."],
+    ["latte","ˈlɑː.teɪ","拿鐵","She ordered a hot latte."],
+    ["juice","dʒuːs","果汁","Orange juice is full of vitamin C."],
+    ["smoothie","ˈsmuː.ði","果昔；冰沙","A banana smoothie tastes great."],
+    ["bubble tea","ˈbʌb.əl tiː","珍珠奶茶","Bubble tea comes from Taiwan."],
+    ["grocery","ˈɡroʊ.sɚ.i","雜貨；食品雜貨","Buy groceries at the market."],
+    ["leftover","ˈleftˌoʊ.vɚ","剩菜","We ate the leftovers for lunch."],
+    ["takeout","ˈteɪk.aʊt","外帶餐點","Let's order takeout tonight."],
+    ["reservation","ˌrez.ɚˈveɪ.ʃən","訂位","Make a reservation for two."],
+    ["menu","ˈmen.juː","菜單","Can I see the menu, please?"],
+    ["bill","bɪl","帳單","Ask for the bill after dinner."],
+    ["tip","tɪp","小費；訣竅","In Canada, a tip is expected."],
+    /* 身體與健康 */
+    ["headache","ˈhed.eɪk","頭痛","I have a bad headache today."],
+    ["fever","ˈfiː.vɚ","發燒","He stayed home with a fever."],
+    ["cough","kɑːf","咳嗽","This cough will not go away."],
+    ["sneeze","sniːz","打噴嚏","Cover your mouth when you sneeze."],
+    ["stomachache","ˈstʌm.ək.eɪk","胃痛；肚子痛","Spicy food gave me a stomachache."],
+    ["muscle","ˈmʌs.əl","肌肉","Running builds leg muscles."],
+    ["bone","boʊn","骨頭","Calcium keeps bones strong."],
+    ["skin","skɪn","皮膚","Drink water for healthy skin."],
+    ["breath","breθ","呼吸；氣息","Take a deep breath and relax."],
+    ["heartbeat","ˈhɑːrt.biːt","心跳","My heartbeat speeds up when I run."],
+    ["blood pressure","blʌd ˈpreʃ.ɚ","血壓","The nurse checked my blood pressure."],
+    ["temperature","ˈtem.pɚ.ə.tʃɚ","溫度；體溫","Take your temperature twice a day."],
+    ["medicine","ˈmed.ɪ.sən","藥","Take the medicine after meals."],
+    ["vitamin","ˈvaɪ.t̬ə.mɪn","維生素","Vitamin D comes from sunlight."],
+    ["protein","ˈproʊ.tiːn","蛋白質","Eggs are rich in protein."],
+    ["workout","ˈwɝːk.aʊt","訓練；運動","A morning workout wakes me up."],
+    ["stretch","stretʃ","伸展","Stretch before you run."],
+    ["sore","sɔːr","痠痛的","My legs are sore after squats."],
+    ["injury","ˈɪn.dʒɚ.i","受傷","Rest helps an injury heal."],
+    ["recover","rɪˈkʌv.ɚ","康復；恢復","She recovered quickly from the flu."],
+    ["clinic","ˈklɪn.ɪk","診所","The clinic opens at nine."],
+    ["dentist","ˈden.t̬ɪst","牙醫","I see the dentist twice a year."],
+    ["appointment book","əˈpɔɪnt.mənt bʊk","預約簿","Write it in the appointment book."],
+    ["symptom","ˈsɪmp.təm","症狀","Fever is a common symptom."],
+    ["allergy","ˈæl.ɚ.dʒi","過敏","I have a dust allergy."],
+    ["dizzy","ˈdɪz.i","頭暈的","I felt dizzy in the heat."],
+    ["tired","taɪrd","疲倦的","She felt tired after the long day."],
+    ["sleepy","ˈsliː.pi","想睡的","Warm milk makes me sleepy."],
+    ["healthy","ˈhel.θi","健康的","A healthy diet matters."],
+    ["balanced","ˈbæl.ənst","均衡的","Eat a balanced diet every day."],
+    ["weight","weɪt","體重；重量","She checks her weight weekly."],
+    ["height","haɪt","身高；高度","His height is 180 centimeters."],
+    ["posture","ˈpɑːs.tʃɚ","姿勢","Good posture protects your back."],
+    ["shoulder","ˈʃoʊl.dɚ","肩膀","My shoulders are stiff today."],
+    ["knee","niː","膝蓋","He hurt his knee playing soccer."],
+    ["ankle","ˈæŋ.kəl","腳踝","She twisted her ankle on the trail."],
+    ["wrist","rɪst","手腕","My wrist hurts from typing."],
+    ["elbow","ˈel.boʊ","手肘","Rest your elbows on the desk."],
+    ["thumb","θʌm","拇指","He cut his thumb while cooking."],
+    ["neck","nek","脖子","My neck is sore from studying."],
+    ["backache","ˈbæk.eɪk","背痛","Sitting too long causes backache."],
+    ["toothache","ˈtuːθ.eɪk","牙痛","A toothache kept me awake."],
+    ["bandage","ˈbæn.dɪdʒ","繃帶","Put a bandage on the cut."],
+    ["mask","mæsk","口罩","Wear a mask on the bus."],
+    ["sanitizer","ˈsæn.ə.taɪ.zɚ","消毒液；乾洗手","Use hand sanitizer before eating."],
+    ["insurance","ɪnˈʃʊr.əns","保險","Health insurance covers the visit."],
+    ["emergency","ɪˈmɝː.dʒən.si","緊急狀況","Call 911 in an emergency."],
+    ["pharmacy","ˈfɑːr.mə.si","藥局","The pharmacy is next to the clinic."],
+    ["prescription","prɪˈskrɪp.ʃən","處方箋","The doctor wrote a prescription."],
+    ["checkup","ˈtʃek.ʌp","健康檢查","I get a checkup every year."],
+    ["diet","ˈdaɪ.ət","飲食；節食","A balanced diet beats a crash diet."],
+    ["calorie","ˈkæl.ɚ.i","卡路里","This drink has 200 calories."],
+    ["hydrated","ˈhaɪ.dreɪ.t̬ɪd","水分充足的","Stay hydrated during exercise."],
+    ["sunscreen","ˈsʌn.skriːn","防曬乳","Wear sunscreen at the beach."],
+    ["glasses","ˈɡlæs.ɪz","眼鏡","I wear glasses for reading."],
+    ["contact lens","ˈkɑːn.tækt lenz","隱形眼鏡","She wears contact lenses."],
+    ["braces","ˈbreɪ.sɪz","牙套","Braces straighten your teeth."],
+    ["crutch","krʌtʃ","拐杖","He walks with crutches."],
+    ["wheelchair","ˈwiːl.tʃer","輪椅","The building has wheelchair access."],
+    ["first aid","ˌfɝːst ˈeɪd","急救","Learn basic first aid."],
+    /* 旅遊與交通 */
+    ["airport","ˈer.pɔːrt","機場","We arrived at the airport early."],
+    ["flight","flaɪt","航班","My flight leaves at noon."],
+    ["boarding pass","ˈbɔːr.dɪŋ pæs","登機證","Show your boarding pass at the gate."],
+    ["passport","ˈpæs.pɔːrt","護照","Keep your passport safe."],
+    ["visa","ˈviː.zə","簽證","Students need a study visa."],
+    ["luggage","ˈlʌɡ.ɪdʒ","行李","My luggage is too heavy."],
+    ["suitcase","ˈsuːt.keɪs","行李箱","Pack your suitcase tonight."],
+    ["departure","dɪˈpɑːr.tʃɚ","出發；離境","Departure is at gate seven."],
+    ["arrival","əˈraɪ.vəl","抵達","The arrival time is nine forty."],
+    ["delay","dɪˈleɪ","延誤","The flight had a two-hour delay."],
+    ["gate","ɡeɪt","登機門","Wait near gate twelve."],
+    ["seat belt","siːt belt","安全帶","Fasten your seat belt."],
+    ["window seat","ˈwɪn.doʊ siːt","靠窗座位","I prefer a window seat."],
+    ["aisle","aɪl","走道","She sat by the aisle."],
+    ["ticket","ˈtɪk.ɪt","票","Book the ticket online."],
+    ["round trip","raʊnd trɪp","來回票","A round trip costs more."],
+    ["one way","wʌn weɪ","單程","I bought a one-way ticket."],
+    ["transfer","ˈtræns.fɝː","轉乘；轉機","We transfer in Vancouver."],
+    ["subway","ˈsʌb.weɪ","地鐵","The subway is fast downtown."],
+    ["platform","ˈplæt.fɔːrm","月台","Stand behind the yellow line on the platform."],
+    ["bus stop","bʌs stɑːp","公車站","The bus stop is across the street."],
+    ["fare","fer","車資","Pay the fare when you get on."],
+    ["passenger","ˈpæs.ən.dʒɚ","乘客","Passengers must show ID."],
+    ["driver","ˈdraɪ.vɚ","司機；駕駛","The driver waited for us."],
+    ["traffic","ˈtræf.ɪk","交通；車流","Traffic is heavy at five."],
+    ["traffic jam","ˈtræf.ɪk dʒæm","塞車","We were stuck in a traffic jam."],
+    ["traffic light","ˈtræf.ɪk laɪt","紅綠燈","Stop at the traffic light."],
+    ["crosswalk","ˈkrɑːs.wɑːk","斑馬線","Use the crosswalk to cross."],
+    ["sidewalk","ˈsaɪd.wɑːk","人行道","Walk on the sidewalk."],
+    ["intersection","ˌɪn.t̬ɚˈsek.ʃən","十字路口","Turn left at the intersection."],
+    ["highway","ˈhaɪ.weɪ","高速公路","The highway leads to the airport."],
+    ["bridge","brɪdʒ","橋","We crossed the bridge at sunset."],
+    ["tunnel","ˈtʌn.əl","隧道","The train goes through a tunnel."],
+    ["parking lot","ˈpɑːr.kɪŋ lɑːt","停車場","The parking lot is full."],
+    ["gas station","ɡæs ˈsteɪ.ʃən","加油站","Stop at the gas station."],
+    ["bicycle","ˈbaɪ.sə.kəl","腳踏車","She rides a bicycle to school."],
+    ["helmet","ˈhel.mət","安全帽","Wear a helmet when cycling."],
+    ["scooter","ˈskuː.t̬ɚ","機車；滑板車","Scooters are common in Taiwan."],
+    ["map","mæp","地圖","Check the map before you go."],
+    ["direction","dɪˈrek.ʃən","方向","We walked in the wrong direction."],
+    ["north","nɔːrθ","北方","Canada is north of the US."],
+    ["south","saʊθ","南方","Birds fly south in winter."],
+    ["distance","ˈdɪs.təns","距離","The distance is five kilometers."],
+    ["journey","ˈdʒɝː.ni","旅程","The journey took three days."],
+    ["trip","trɪp","旅行","Our trip to Canada was amazing."],
+    ["tourist","ˈtʊr.ɪst","觀光客","Tourists visit the old town."],
+    ["guide","ɡaɪd","導遊；指南","The guide showed us the museum."],
+    ["souvenir","ˌsuː.vəˈnɪr","紀念品","I bought a souvenir for mom."],
+    ["hotel","hoʊˈtel","飯店","The hotel is near the station."],
+    ["hostel","ˈhɑː.stəl","青年旅館","Hostels are cheap for students."],
+    ["check in","tʃek ɪn","辦理入住；報到","We check in at three."],
+    ["check out","tʃek aʊt","退房","Check out before eleven."],
+    ["room service","ruːm ˈsɝː.vɪs","客房服務","We ordered room service."],
+    ["reservation desk","ˌrez.ɚˈveɪ.ʃən desk","訂房櫃檯","Ask at the reservation desk."],
+    ["itinerary","aɪˈtɪn.ə.rer.i","行程表","Follow the itinerary for day two."],
+    ["adventure","ədˈven.tʃɚ","冒險","Camping was a real adventure."],
+    ["explore","ɪkˈsplɔːr","探索","We explored the old streets."],
+    ["landmark","ˈlænd.mɑːrk","地標","The tower is a famous landmark."],
+    ["scenery","ˈsiː.nɚ.i","風景","The mountain scenery is stunning."],
+    ["passport control","ˈpæs.pɔːrt kənˈtroʊl","護照查驗","Passport control took ten minutes."],
+    /* 城市與地點 */
+    ["downtown","ˌdaʊnˈtaʊn","市中心","Downtown is busy on weekends."],
+    ["suburb","ˈsʌb.ɝːb","郊區","They live in a quiet suburb."],
+    ["district","ˈdɪs.trɪkt","區；地區","This district is known for food."],
+    ["avenue","ˈæv.ə.nuː","大道","Walk down Fifth Avenue."],
+    ["corner","ˈkɔːr.nɚ","轉角；角落","The cafe is on the corner."],
+    ["block","blɑːk","街區","The store is two blocks away."],
+    ["building","ˈbɪl.dɪŋ","建築物","That building has thirty floors."],
+    ["skyscraper","ˈskaɪˌskreɪ.pɚ","摩天大樓","Skyscrapers fill the skyline."],
+    ["apartment","əˈpɑːrt.mənt","公寓","She rents a small apartment."],
+    ["dormitory","ˈdɔːr.mə.tɔːr.i","宿舍","The dormitory is near campus."],
+    ["campus","ˈkæm.pəs","校園","The campus is beautiful in fall."],
+    ["library","ˈlaɪ.brer.i","圖書館","Study at the library tonight."],
+    ["bookstore","ˈbʊk.stɔːr","書店","The bookstore sells used books."],
+    ["museum","mjuːˈziː.əm","博物館","The museum is free on Sundays."],
+    ["theater","ˈθiː.ə.t̬ɚ","劇院；戲院","We watched a play at the theater."],
+    ["cinema","ˈsɪn.ə.mə","電影院","The cinema is next to the mall."],
+    ["park","pɑːrk","公園","Kids play in the park."],
+    ["playground","ˈpleɪ.ɡraʊnd","遊樂場","The playground is new."],
+    ["market","ˈmɑːr.kɪt","市場","The night market is crowded."],
+    ["supermarket","ˈsuː.pɚˌmɑːr.kɪt","超市","Buy milk at the supermarket."],
+    ["mall","mɔːl","購物中心","The mall opens at ten."],
+    ["bakery","ˈbeɪ.kɚ.i","麵包店","The bakery smells amazing."],
+    ["butcher","ˈbʊtʃ.ɚ","肉販；肉店","The butcher cut the beef."],
+    ["florist","ˈflɔːr.ɪst","花店","Buy roses at the florist."],
+    ["barber","ˈbɑːr.bɚ","理髮師","The barber gave me a trim."],
+    ["salon","səˈlɑːn","沙龍；美髮院","She works at a hair salon."],
+    ["post office","poʊst ˈɔː.fɪs","郵局","Mail the letter at the post office."],
+    ["bank","bæŋk","銀行","The bank closes at five."],
+    ["police station","pəˈliːs ˈsteɪ.ʃən","警察局","Report it at the police station."],
+    ["fire station","faɪr ˈsteɪ.ʃən","消防局","The fire station is nearby."],
+    ["hospital","ˈhɑː.spɪ.t̬əl","醫院","He works at a hospital."],
+    ["school","skuːl","學校","School starts at eight."],
+    ["university","ˌjuː.nəˈvɝː.sə.t̬i","大學","She studies at a university in Canada."],
+    ["office","ˈɔː.fɪs","辦公室","My office is on the fifth floor."],
+    ["factory","ˈfæk.tɚ.i","工廠","The factory makes machine parts."],
+    ["warehouse","ˈwer.haʊs","倉庫","Goods are stored in the warehouse."],
+    ["church","tʃɝːtʃ","教堂","The church is two hundred years old."],
+    ["temple","ˈtem.pəl","寺廟","We visited a temple in Tainan."],
+    ["harbor","ˈhɑːr.bɚ","港口","Ships rest in the harbor."],
+    ["beach","biːtʃ","海灘","We swam at the beach."],
+    ["coast","koʊst","海岸","The west coast has long beaches."],
+    ["island","ˈaɪ.lənd","島嶼","Taiwan is an island."],
+    ["village","ˈvɪl.ɪdʒ","村莊","My grandparents live in a village."],
+    ["farm","fɑːrm","農場","The farm grows organic vegetables."],
+    ["field","fiːld","田野；場地","Rice grows in the field."],
+    ["garden","ˈɡɑːr.dən","花園","Roses bloom in the garden."],
+    ["zoo","zuː","動物園","Kids love the zoo."],
+    ["aquarium","əˈkwer.i.əm","水族館","The aquarium has sharks."],
+    ["stadium","ˈsteɪ.di.əm","體育場","The stadium holds fifty thousand fans."],
+    ["gym","dʒɪm","健身房","I go to the gym three times a week."],
+    ["court","kɔːrt","球場；法庭","Book the tennis court online."],
+    ["pool","puːl","游泳池","The pool opens in summer."],
+    ["trail","treɪl","步道","Follow the trail to the waterfall."],
+    ["entrance","ˈen.trəns","入口","Meet me at the entrance."],
+    ["exit","ˈeɡ.zɪt","出口","The exit is on the left."],
+    ["sign","saɪn","標誌；招牌","Read the sign carefully."],
+    ["fountain","ˈfaʊn.tən","噴泉","Coins shine in the fountain."],
+    ["statue","ˈstætʃ.uː","雕像","A statue stands in the square."],
+    ["square","skwer","廣場","People gather in the square."],
+    ["alley","ˈæl.i","巷子","The cafe hides in a small alley."],
+    /* 自然與天氣 */
+    ["weather","ˈweð.ɚ","天氣","The weather changes fast here."],
+    ["forecast","ˈfɔːr.kæst","預報","Check the weather forecast."],
+    ["sunny","ˈsʌn.i","晴朗的","It is sunny today."],
+    ["cloudy","ˈklaʊ.di","多雲的","Tomorrow will be cloudy."],
+    ["rainy","ˈreɪ.ni","下雨的","A rainy day is good for reading."],
+    ["snowy","ˈsnoʊ.i","下雪的","Winters in Canada are snowy."],
+    ["windy","ˈwɪn.di","風大的","It is too windy for cycling."],
+    ["storm","stɔːrm","暴風雨","The storm knocked down a tree."],
+    ["thunder","ˈθʌn.dɚ","雷聲","Thunder scared the dog."],
+    ["lightning","ˈlaɪt.nɪŋ","閃電","Lightning lit up the sky."],
+    ["rainbow","ˈreɪn.boʊ","彩虹","A rainbow appeared after the rain."],
+    ["fog","fɑːɡ","霧","Fog covered the harbor."],
+    ["humid","ˈhjuː.mɪd","潮濕的","Summers in Taiwan are humid."],
+    ["dry","draɪ","乾燥的","The air is dry in winter."],
+    ["freezing","ˈfriː.zɪŋ","極冷的","It is freezing outside tonight."],
+    ["mild","maɪld","溫和的","The climate here is mild."],
+    ["temperature drop","ˈtem.pɚ.ə.tʃɚ drɑːp","氣溫驟降","Expect a temperature drop tonight."],
+    ["season","ˈsiː.zən","季節","Fall is my favorite season."],
+    ["spring","sprɪŋ","春天","Flowers bloom in spring."],
+    ["autumn","ˈɔː.t̬əm","秋天","Leaves turn red in autumn."],
+    ["winter","ˈwɪn.tɚ","冬天","Winter in Canada is long."],
+    ["mountain","ˈmaʊn.tən","山","We climbed the mountain at dawn."],
+    ["valley","ˈvæl.i","山谷","A river runs through the valley."],
+    ["river","ˈrɪv.ɚ","河流","The river flows to the sea."],
+    ["lake","leɪk","湖","We camped by the lake."],
+    ["waterfall","ˈwɑː.t̬ɚ.fɔːl","瀑布","The waterfall is fifty meters high."],
+    ["forest","ˈfɔːr.ɪst","森林","The forest is full of birds."],
+    ["desert","ˈdez.ɚt","沙漠","Deserts are dry and hot."],
+    ["ocean","ˈoʊ.ʃən","海洋","The Pacific Ocean is huge."],
+    ["wave","weɪv","波浪","Waves hit the rocks."],
+    ["sand","sænd","沙子","Kids built a castle with sand."],
+    ["shell","ʃel","貝殼","She collected shells on the beach."],
+    ["stone","stoʊn","石頭","Throw a stone into the pond."],
+    ["soil","sɔɪl","土壤","Rich soil grows good rice."],
+    ["leaf","liːf","葉子","A leaf fell on my book."],
+    ["branch","bræntʃ","樹枝","Birds sit on the branch."],
+    ["root","ruːt","根","Roots hold the tree in place."],
+    ["seed","siːd","種子","Plant the seeds in spring."],
+    ["bloom","bluːm","開花","Cherry trees bloom in March."],
+    ["sunrise","ˈsʌn.raɪz","日出","We watched the sunrise on the peak."],
+    ["sunset","ˈsʌn.set","日落","The sunset painted the sky orange."],
+    ["moon","muːn","月亮","The moon is full tonight."],
+    ["star","stɑːr","星星","Stars shine in the countryside."],
+    ["sky","skaɪ","天空","The sky is clear today."],
+    ["cloud","klaʊd","雲","Dark clouds bring rain."],
+    ["shadow","ˈʃæd.oʊ","影子","Trees cast long shadows."],
+    ["nature","ˈneɪ.tʃɚ","大自然","I relax in nature on weekends."],
+    ["environment","ɪnˈvaɪ.rən.mənt","環境","Protect the environment together."],
+    ["pollution","pəˈluː.ʃən","污染","Air pollution is a problem in cities."],
+    ["earthquake","ˈɝːθ.kweɪk","地震","Taiwan has many earthquakes."],
+    ["typhoon","taɪˈfuːn","颱風","The typhoon brought heavy rain."],
+    ["flood","flʌd","洪水","The flood damaged the roads."],
+    ["wildlife","ˈwaɪld.laɪf","野生動物","The park protects wildlife."],
+    ["species","ˈspiː.ʃiːz","物種","This species lives only in Taiwan."],
+    ["pet","pet","寵物","A dog is a loyal pet."],
+    ["puppy","ˈpʌp.i","小狗","The puppy chewed my shoe."],
+    ["kitten","ˈkɪt.ən","小貓","The kitten sleeps all day."],
+    ["butterfly","ˈbʌt̬.ɚ.flaɪ","蝴蝶","A butterfly landed on the flower."],
+    ["bee","biː","蜜蜂","Bees make honey."],
+    ["ant","ænt","螞蟻","Ants carry food in lines."],
+    ["mosquito","məˈskiː.t̬oʊ","蚊子","Mosquitoes bite in summer."],
+    /* 學校與學習 */
+    ["lecture","ˈlek.tʃɚ","講課；演講","The lecture starts at ten."],
+    ["seminar","ˈsem.ə.nɑːr","研討課","We discuss papers in the seminar."],
+    ["assignment","əˈsaɪn.mənt","作業；任務","Finish the assignment by Friday."],
+    ["homework","ˈhoʊm.wɝːk","家庭作業","I do homework after dinner."],
+    ["exam","ɪɡˈzæm","考試","The final exam is next week."],
+    ["quiz","kwɪz","小考","We had a surprise quiz today."],
+    ["grade","ɡreɪd","成績；年級","She got a good grade."],
+    ["score","skɔːr","分數","My TOEIC score is 640."],
+    ["scholarship","ˈskɑː.lɚ.ʃɪp","獎學金","She won a scholarship to Canada."],
+    ["tuition","tuːˈɪʃ.ən","學費","Tuition rises every year."],
+    ["degree","dɪˈɡriː","學位","He earned a master's degree."],
+    ["major","ˈmeɪ.dʒɚ","主修","My major is automation engineering."],
+    ["professor","prəˈfes.ɚ","教授","The professor explained it clearly."],
+    ["advisor","ədˈvaɪ.zɚ","指導教授；顧問","My advisor reviews my proposal."],
+    ["classmate","ˈklæs.meɪt","同學","My classmates are helpful."],
+    ["laboratory","ˈlæb.rə.tɔːr.i","實驗室","We test samples in the laboratory."],
+    ["experiment","ɪkˈsper.ə.mənt","實驗","The experiment took three weeks."],
+    ["research","rɪˈsɝːtʃ","研究","Her research focuses on milling."],
+    ["thesis","ˈθiː.sɪs","論文（學位）","He is writing his thesis."],
+    ["journal","ˈdʒɝː.nəl","期刊","The paper was published in a journal."],
+    ["conference","ˈkɑːn.fɚ.əns","研討會","She presented at a conference."],
+    ["presentation","ˌprez.ənˈteɪ.ʃən","簡報；發表","Give a ten-minute presentation."],
+    ["slide","slaɪd","投影片","This slide shows the results."],
+    ["notebook","ˈnoʊt.bʊk","筆記本","Write it in your notebook."],
+    ["textbook","ˈtekst.bʊk","教科書","The textbook has twelve chapters."],
+    ["dictionary","ˈdɪk.ʃə.ner.i","字典","Look it up in the dictionary."],
+    ["vocabulary","voʊˈkæb.jə.ler.i","詞彙","Reading builds vocabulary."],
+    ["grammar","ˈɡræm.ɚ","文法","Grammar takes practice."],
+    ["pronunciation","prəˌnʌn.siˈeɪ.ʃən","發音","Work on your pronunciation daily."],
+    ["fluent","ˈfluː.ənt","流利的","She speaks fluent English."],
+    ["accent","ˈæk.sent","口音","He has a Canadian accent."],
+    ["translate","trænzˈleɪt","翻譯","Translate this sentence into English."],
+    ["paragraph","ˈper.ə.ɡræf","段落","Read the first paragraph."],
+    ["chapter","ˈtʃæp.tɚ","章節","Chapter three is the hardest."],
+    ["summary","ˈsʌm.ɚ.i","摘要；總結","Write a short summary."],
+    ["conclusion","kənˈkluː.ʒən","結論","The conclusion is clear."],
+    ["evidence","ˈev.ə.dəns","證據","The data provides strong evidence."],
+    ["theory","ˈθɪr.i","理論","Theory guides the experiment."],
+    ["method","ˈmeθ.əd","方法","This method saves time."],
+    ["result","rɪˈzʌlt","結果","The results surprised us."],
+    ["data","ˈdeɪ.t̬ə","資料；數據","Collect data carefully."],
+    ["survey","ˈsɝː.veɪ","問卷；調查","Two hundred students joined the survey."],
+    ["interview","ˈɪn.t̬ɚ.vjuː","面試；訪談","The interview is online in January."],
+    ["questionnaire","ˌkwes.tʃəˈner","問卷","Fill out the questionnaire."],
+    ["deadline extension","ˈded.laɪn ɪkˈsten.ʃən","延期","Ask for a deadline extension early."],
+    ["scholarship application","ˈskɑː.lɚ.ʃɪp ˌæp.ləˈkeɪ.ʃən","獎學金申請","The scholarship application closes soon."],
+    ["transcript","ˈtræn.skrɪpt","成績單","Send your transcript to the office."],
+    ["certificate","sɚˈtɪf.ə.kət","證書","She received a gold medal certificate."],
+    ["award","əˈwɔːrd","獎項","The team won a special award."],
+    ["competition","ˌkɑːm.pəˈtɪʃ.ən","比賽；競賽","The competition was held in Germany."],
+    ["medal","ˈmed.əl","獎牌","She won a gold medal."],
+    ["invention","ɪnˈven.ʃən","發明","The invention helps factories save energy."],
+    ["patent","ˈpæt.ənt","專利","They applied for a patent."],
+    ["workshop","ˈwɝːk.ʃɑːp","工作坊；工坊","Join the writing workshop."],
+    ["internship","ˈɪn.tɝːn.ʃɪp","實習","I did an internship at a factory."],
+    ["exchange program","ɪksˈtʃeɪndʒ ˈproʊ.ɡræm","交換計畫","The exchange program lasts one semester."],
+    ["study abroad","ˈstʌd.i əˈbrɔːd","出國留學","Study abroad changed her life."],
+    ["campus tour","ˈkæm.pəs tʊr","校園導覽","The campus tour starts at nine."],
+    ["orientation","ˌɔːr.i.enˈteɪ.ʃən","新生訓練","Orientation helps new students."],
+    ["graduation","ˌɡrædʒ.uˈeɪ.ʃən","畢業","Graduation is in June."],
+    /* 工作與職場 */
+    ["career","kəˈrɪr","職業；生涯","She plans a career in engineering."],
+    ["profession","prəˈfeʃ.ən","專業職業","Teaching is a respected profession."],
+    ["colleague","ˈkɑː.liːɡ","同事","My colleagues are supportive."],
+    ["manager","ˈmæn.ə.dʒɚ","經理；主管","The manager approved the plan."],
+    ["employee","ɪmˈplɔɪ.iː","員工","The company has fifty employees."],
+    ["employer","ɪmˈplɔɪ.ɚ","雇主","The employer offers training."],
+    ["salary","ˈsæl.ɚ.i","薪水","The salary is paid monthly."],
+    ["bonus","ˈboʊ.nəs","獎金","Workers got a year-end bonus."],
+    ["promotion","prəˈmoʊ.ʃən","升遷","She earned a promotion this year."],
+    ["resume","ˈrez.ə.meɪ","履歷","Update your resume before applying."],
+    ["application","ˌæp.ləˈkeɪ.ʃən","申請；應用程式","Submit the application online."],
+    ["candidate","ˈkæn.dɪ.dət","候選人；應徵者","The candidate answered confidently."],
+    ["meeting","ˈmiː.t̬ɪŋ","會議","The meeting starts at two."],
+    ["agenda","əˈdʒen.də","議程","Check the agenda before the meeting."],
+    ["minutes","ˈmɪn.ɪts","會議紀錄","Take minutes during the meeting."],
+    ["report","rɪˈpɔːrt","報告","Write a weekly report."],
+    ["project","ˈprɑː.dʒekt","專案；計畫","The project ends in March."],
+    ["task","tæsk","任務","Finish this task first."],
+    ["teamwork","ˈtiːm.wɝːk","團隊合作","Teamwork makes the project succeed."],
+    ["leader","ˈliː.dɚ","領導者","A good leader listens first."],
+    ["responsibility","rɪˌspɑːn.səˈbɪl.ə.t̬i","責任","Safety is everyone's responsibility."],
+    ["experience","ɪkˈspɪr.i.əns","經驗","Experience matters in this job."],
+    ["skill","skɪl","技能","Machining is a valuable skill."],
+    ["training","ˈtreɪ.nɪŋ","訓練","New staff get two weeks of training."],
+    ["workshop floor","ˈwɝːk.ʃɑːp flɔːr","工廠現場","Wear a helmet on the workshop floor."],
+    ["machine","məˈʃiːn","機器","This machine cuts metal fast."],
+    ["tool","tuːl","工具","Choose the right tool for the job."],
+    ["equipment","ɪˈkwɪp.mənt","設備","The lab bought new equipment."],
+    ["safety","ˈseɪf.ti","安全","Safety comes first in the lab."],
+    ["quality","ˈkwɑː.lə.t̬i","品質","Quality checks catch defects."],
+    ["efficiency","ɪˈfɪʃ.ən.si","效率","The new system improves efficiency."],
+    ["productivity","ˌproʊ.dʌkˈtɪv.ə.t̬i","生產力","Breaks can raise productivity."],
+    ["customer","ˈkʌs.tə.mɚ","顧客","The customer asked for a discount."],
+    ["client","ˈklaɪ.ənt","客戶","Our client is a car company."],
+    ["supplier","səˈplaɪ.ɚ","供應商","The supplier delivers on Mondays."],
+    ["contract","ˈkɑːn.trækt","合約","Read the contract before signing."],
+    ["budget","ˈbʌdʒ.ɪt","預算","Stay within the budget."],
+    ["profit","ˈprɑː.fɪt","利潤","The company made a profit."],
+    ["loss","lɔːs","損失","The fire caused a big loss."],
+    ["investment","ɪnˈvest.mənt","投資","Education is a good investment."],
+    ["business","ˈbɪz.nəs","商業；生意","She runs her own business."],
+    ["company","ˈkʌm.pə.ni","公司","The company was founded in 1990."],
+    ["industry","ˈɪn.də.stri","產業；工業","The chip industry grows fast."],
+    ["engineer","ˌen.dʒɪˈnɪr","工程師","She wants to be an engineer."],
+    ["technician","tekˈnɪʃ.ən","技術員","The technician repaired the machine."],
+    ["designer","dɪˈzaɪ.nɚ","設計師","The designer drew the mold."],
+    ["assistant","əˈsɪs.tənt","助理","The assistant booked the room."],
+    ["secretary","ˈsek.rə.ter.i","秘書","The secretary sent the email."],
+    ["overtime","ˈoʊ.vɚ.taɪm","加班","He worked overtime last night."],
+    ["shift","ʃɪft","班次；輪班","The night shift ends at six."],
+    ["commute","kəˈmjuːt","通勤","My commute takes forty minutes."],
+    ["retire","rɪˈtaɪr","退休","She will retire next year."],
+    ["resign","rɪˈzaɪn","辭職","He resigned to study abroad."],
+    ["hire","haɪr","雇用","The lab will hire two assistants."],
+    ["fire","faɪr","解雇；火","The boss fired the lazy worker."],
+    ["negotiate","nɪˈɡoʊ.ʃi.eɪt","協商；談判","We negotiated a better price."],
+    ["cooperate","koʊˈɑː.pə.reɪt","合作","Teams must cooperate closely."],
+    ["compete","kəmˈpiːt","競爭","Companies compete on quality."],
+    ["achieve","əˈtʃiːv","達成","You can achieve your goal."],
+    ["succeed","səkˈsiːd","成功","She succeeded through hard work."],
+    /* 科技與網路 */
+    ["computer","kəmˈpjuː.t̬ɚ","電腦","My computer is five years old."],
+    ["laptop","ˈlæp.tɑːp","筆記型電腦","Carry your laptop in a case."],
+    ["keyboard","ˈkiː.bɔːrd","鍵盤","The keyboard is wireless."],
+    ["mouse","maʊs","滑鼠；老鼠","Click the mouse twice."],
+    ["screen","skriːn","螢幕","The screen is too bright."],
+    ["monitor","ˈmɑː.nə.t̬ɚ","顯示器","A bigger monitor helps design work."],
+    ["printer","ˈprɪn.t̬ɚ","印表機","The printer is out of paper."],
+    ["scanner","ˈskæn.ɚ","掃描器","Use the scanner for documents."],
+    ["software","ˈsɔːft.wer","軟體","Update the software monthly."],
+    ["hardware","ˈhɑːrd.wer","硬體","Hardware fails more than software."],
+    ["program","ˈproʊ.ɡræm","程式；節目","She writes programs in Python."],
+    ["code","koʊd","程式碼；代碼","Debug the code line by line."],
+    ["data backup","ˈdeɪ.t̬ə ˈbæk.ʌp","資料備份","Make a data backup every week."],
+    ["password","ˈpæs.wɝːd","密碼","Use a strong password."],
+    ["account","əˈkaʊnt","帳號；帳戶","Log in to your account."],
+    ["website","ˈweb.saɪt","網站","The website loads fast."],
+    ["browser","ˈbraʊ.zɚ","瀏覽器","Open the page in your browser."],
+    ["search engine","sɝːtʃ ˈen.dʒɪn","搜尋引擎","Use a search engine to find papers."],
+    ["download","ˌdaʊnˈloʊd","下載","Download the file now."],
+    ["upload","ʌpˈloʊd","上傳","Upload your report by Friday."],
+    ["file","faɪl","檔案","Save the file in this folder."],
+    ["folder","ˈfoʊl.dɚ","資料夾","Create a new folder."],
+    ["email","ˈiː.meɪl","電子郵件","Send me an email tonight."],
+    ["message","ˈmes.ɪdʒ","訊息","Leave a message after the tone."],
+    ["notification","ˌnoʊ.t̬ə.fəˈkeɪ.ʃən","通知","Turn off notifications in class."],
+    ["social media","ˈsoʊ.ʃəl ˈmiː.di.ə","社群媒體","Social media connects old friends."],
+    ["video call","ˈvɪd.i.oʊ kɔːl","視訊通話","The interview is a video call."],
+    ["headphones","ˈhed.foʊnz","耳機","Wear headphones on the bus."],
+    ["speaker","ˈspiː.kɚ","喇叭；演講者","The speaker talked about AI."],
+    ["microphone","ˈmaɪ.krə.foʊn","麥克風","Test the microphone first."],
+    ["camera","ˈkæm.rə","相機；鏡頭","Turn on your camera for the interview."],
+    ["smartphone","ˈsmɑːrt.foʊn","智慧型手機","Smartphones changed our lives."],
+    ["tablet","ˈtæb.lət","平板電腦","She reads papers on a tablet."],
+    ["robot","ˈroʊ.bɑːt","機器人","Robots help on the factory floor."],
+    ["automation","ˌɔː.t̬əˈmeɪ.ʃən","自動化","Automation raises efficiency."],
+    ["sensor","ˈsen.sɚ","感測器","The sensor measures vibration."],
+    ["signal","ˈsɪɡ.nəl","訊號","The signal is weak here."],
+    ["network","ˈnet.wɝːk","網路；網絡","The network is down today."],
+    ["wireless","ˈwaɪr.ləs","無線的","Wireless earbuds are convenient."],
+    ["bluetooth","ˈbluː.tuːθ","藍牙","Connect by Bluetooth."],
+    ["battery life","ˈbæt̬.ɚ.i laɪf","電池續航","This phone has long battery life."],
+    ["artificial intelligence","ˌɑːr.t̬əˈfɪʃ.əl ɪnˈtel.ə.dʒəns","人工智慧","Artificial intelligence predicts tool wear."],
+    ["machine learning","məˈʃiːn ˈlɝː.nɪŋ","機器學習","Machine learning needs lots of data."],
+    ["algorithm","ˈæl.ɡə.rɪð.əm","演算法","The algorithm finds the best speed."],
+    ["database","ˈdeɪ.t̬ə.beɪs","資料庫","Store results in the database."],
+    ["cloud storage","klaʊd ˈstɔːr.ɪdʒ","雲端儲存","Back up photos to cloud storage."],
+    ["virtual reality","ˈvɝː.tʃu.əl riˈæl.ə.t̬i","虛擬實境","Virtual reality helps training."],
+    ["drone","droʊn","無人機","A drone filmed the harbor."],
+    ["electric vehicle","ɪˈlek.trɪk ˈviː.ə.kəl","電動車","Electric vehicles are quiet."],
+    ["solar panel","ˈsoʊ.lɚ ˈpæn.əl","太陽能板","Solar panels cover the roof."],
+    ["technology","tekˈnɑː.lə.dʒi","科技；技術","Technology changes every year."],
+    ["innovation","ˌɪn.əˈveɪ.ʃən","創新","Innovation wins competitions."],
+    ["invention award","ɪnˈven.ʃən əˈwɔːrd","發明獎","Her invention award was a gold medal."],
+    ["digital","ˈdɪdʒ.ə.t̬əl","數位的","Digital tools save paper."],
+    ["online","ˈɔːn.laɪn","線上的","The interview will be online."],
+    ["offline","ˈɔːf.laɪn","離線的","Download it for offline use."],
+    ["update","ʌpˈdeɪt","更新","Update the app tonight."],
+    ["version","ˈvɝː.ʒən","版本","This is the latest version."],
+    ["settings","ˈset̬.ɪŋz","設定","Change the settings here."],
+    ["screenshot","ˈskriːn.ʃɑːt","截圖","Take a screenshot of the error."],
+    /* 情感與人際 */
+    ["happy","ˈhæp.i","開心的","I feel happy today."],
+    ["excited","ɪkˈsaɪ.t̬ɪd","興奮的","She is excited about Canada."],
+    ["nervous","ˈnɝː.vəs","緊張的","I get nervous before interviews."],
+    ["confident","ˈkɑːn.fə.dənt","有自信的","Speak slowly and feel confident."],
+    ["proud","praʊd","驕傲的","I am proud of my team."],
+    ["grateful","ˈɡreɪt.fəl","感激的","I am grateful for my advisor."],
+    ["curious","ˈkjʊr.i.əs","好奇的","Kids are curious about robots."],
+    ["surprised","sɚˈpraɪzd","驚訝的","We were surprised by the award."],
+    ["disappointed","ˌdɪs.əˈpɔɪn.t̬ɪd","失望的","He was disappointed by the result."],
+    ["worried","ˈwɝː.id","擔心的","Don't be worried; practice helps."],
+    ["lonely","ˈloʊn.li","寂寞的","She felt lonely in a new city."],
+    ["homesick","ˈhoʊm.sɪk","想家的","International students get homesick."],
+    ["patient","ˈpeɪ.ʃənt","有耐心的；病人","Be patient with yourself."],
+    ["polite","pəˈlaɪt","有禮貌的","Always be polite in emails."],
+    ["honest","ˈɑː.nɪst","誠實的","Give an honest answer."],
+    ["brave","breɪv","勇敢的","It was brave to try again."],
+    ["kind","kaɪnd","親切的；種類","Teachers here are kind."],
+    ["friendly","ˈfrend.li","友善的","Canadians are friendly to newcomers."],
+    ["helpful","ˈhelp.fəl","有幫助的","Your advice was very helpful."],
+    ["creative","kriˈeɪ.t̬ɪv","有創意的","Creative solutions win awards."],
+    ["careful","ˈker.fəl","小心的","Be careful with the machine."],
+    ["serious","ˈsɪr.i.əs","認真的；嚴重的","She is serious about her goals."],
+    ["humorous","ˈhjuː.mɚ.əs","幽默的","A humorous teacher is popular."],
+    ["generous","ˈdʒen.ɚ.əs","慷慨的","He is generous with his time."],
+    ["independent","ˌɪn.dɪˈpen.dənt","獨立的","Living abroad makes you independent."],
+    ["responsible","rɪˈspɑːn.sə.bəl","負責的","She is responsible for safety checks."],
+    ["motivated","ˈmoʊ.t̬ə.veɪ.t̬ɪd","有動力的","Motivated students practice daily."],
+    ["ambitious","æmˈbɪʃ.əs","有抱負的","Ambitious goals need daily work."],
+    ["friendship","ˈfrend.ʃɪp","友誼","Friendship grows through shared work."],
+    ["relationship","rɪˈleɪ.ʃən.ʃɪp","關係","Build a good relationship with mentors."],
+    ["roommate","ˈruːm.meɪt","室友","My roommate cooks on Sundays."],
+    ["classmate bond","ˈklæs.meɪt bɑːnd","同窗情誼","A classmate bond lasts for years."],
+    ["mentor","ˈmen.tɔːr","導師","A mentor guides your research."],
+    ["stranger","ˈstreɪn.dʒɚ","陌生人","Ask a stranger for directions politely."],
+    ["guest","ɡest","客人","We had guests for dinner."],
+    ["host","hoʊst","主人；主持人","The host welcomed us warmly."],
+    ["introduce","ˌɪn.trəˈduːs","介紹","Let me introduce myself."],
+    ["greet","ɡriːt","打招呼","Greet people with a smile."],
+    ["apologize","əˈpɑː.lə.dʒaɪz","道歉","Apologize when you are late."],
+    ["congratulate","kənˈɡrætʃ.ə.leɪt","祝賀","Congratulate her on the award."],
+    ["encourage","ɪnˈkɝː.ɪdʒ","鼓勵","Teachers encourage questions."],
+    ["support","səˈpɔːrt","支持","My family supports my dream."],
+    ["trust","trʌst","信任","Trust builds strong teams."],
+    ["respect","rɪˈspekt","尊重","Respect different opinions."],
+    ["share","ʃer","分享","Share your ideas with the team."],
+    ["argue","ˈɑːr.ɡjuː","爭論","They argued about the design."],
+    ["discuss","dɪˈskʌs","討論","Let's discuss the plan."],
+    ["agree","əˈɡriː","同意","I agree with your idea."],
+    ["disagree","ˌdɪs.əˈɡriː","不同意","We disagree on the method."],
+    ["suggest","səˈdʒest","建議","I suggest a short break."],
+    ["advise","ədˈvaɪz","勸告；建議","Doctors advise more sleep."],
+    ["promise","ˈprɑː.mɪs","承諾；答應","I promise to practice daily."],
+    ["decide","dɪˈsaɪd","決定","Decide your topic this week."],
+    ["choose","tʃuːz","選擇","Choose the best tool for the cut."],
+    ["prefer","prɪˈfɝː","更喜歡","I prefer tea in the morning."],
+    ["hope","hoʊp","希望","I hope to study in Canada."],
+    ["dream","driːm","夢想；夢","Her dream is a master's abroad."],
+    ["goal","ɡoʊl","目標","Set a clear goal for January."],
+    ["plan","plæn","計畫","Make a plan and follow it."],
+    ["future","ˈfjuː.tʃɚ","未來","Practice today for your future."],
+    /* 購物與金錢 */
+    ["price","praɪs","價格","The price is too high."],
+    ["discount","ˈdɪs.kaʊnt","折扣","Students get a discount."],
+    ["sale","seɪl","特賣；銷售","The shoes are on sale."],
+    ["cheap","tʃiːp","便宜的","This hostel is cheap and clean."],
+    ["expensive","ɪkˈspen.sɪv","昂貴的","The laptop is expensive."],
+    ["cost","kɑːst","花費；成本","How much does it cost?"],
+    ["pay","peɪ","付款","Pay by card or cash."],
+    ["cash","kæʃ","現金","I carry little cash."],
+    ["credit card","ˈkred.ɪt kɑːrd","信用卡","Pay with a credit card."],
+    ["receipt","rɪˈsiːt","收據","Keep the receipt for returns."],
+    ["refund","ˈriː.fʌnd","退款","Ask for a refund within 30 days."],
+    ["exchange","ɪksˈtʃeɪndʒ","換貨；交換","Exchange the shirt for a bigger size."],
+    ["size","saɪz","尺寸","What size do you wear?"],
+    ["color","ˈkʌl.ɚ","顏色","Blue is my favorite color."],
+    ["style","staɪl","款式；風格","This style suits you."],
+    ["brand","brænd","品牌","Which brand do you prefer?"],
+    ["quality check","ˈkwɑː.lə.t̬i tʃek","品質檢查","Every part passes a quality check."],
+    ["shelf","ʃelf","架子","Put the books on the shelf."],
+    ["counter","ˈkaʊn.t̬ɚ","櫃檯","Pay at the counter."],
+    ["cart","kɑːrt","購物車","Push the cart to checkout."],
+    ["basket","ˈbæs.kət","籃子","Carry a basket for vegetables."],
+    ["bag","bæɡ","袋子；包包","Bring your own bag."],
+    ["box","bɑːks","盒子","The box is heavy."],
+    ["bottle","ˈbɑː.t̬əl","瓶子","Recycle the plastic bottle."],
+    ["coin","kɔɪn","硬幣","Canada has one-dollar coins."],
+    ["change","tʃeɪndʒ","零錢；改變","Keep the change, thanks."],
+    ["save money","seɪv ˈmʌn.i","存錢；省錢","Cooking at home saves money."],
+    ["spend","spend","花費","Don't spend it all at once."],
+    ["borrow","ˈbɑːr.oʊ","借入","Borrow a book from the library."],
+    ["lend","lend","借出","Lend me your charger, please."],
+    ["owe","oʊ","欠","I owe you ten dollars."],
+    ["debt","det","債務","Avoid credit card debt."],
+    ["bank account","bæŋk əˈkaʊnt","銀行帳戶","Open a bank account after arrival."],
+    ["exchange rate","ɪksˈtʃeɪndʒ reɪt","匯率","Check the exchange rate today."],
+    ["tax","tæks","稅","Prices in Canada exclude tax."],
+    ["budget plan","ˈbʌdʒ.ɪt plæn","預算計畫","A budget plan helps students."],
+    ["second-hand","ˈsek.ənd hænd","二手的","Second-hand furniture is cheap."],
+    ["garage sale","ɡəˈrɑːʒ seɪl","車庫拍賣","Garage sales are common in Canada."],
+    ["online shopping","ˈɔːn.laɪn ˈʃɑː.pɪŋ","網路購物","Online shopping is convenient."],
+    ["delivery","dɪˈlɪv.ɚ.i","配送；外送","Delivery takes two days."],
+    ["order","ˈɔːr.dɚ","訂購；點餐","Order the tickets online."],
+    ["in stock","ɪn stɑːk","有庫存","The book is in stock."],
+    ["sold out","soʊld aʊt","售完","The tickets are sold out."],
+    ["fitting room","ˈfɪt̬.ɪŋ ruːm","試衣間","The fitting room is over there."],
+    ["try on","traɪ ɔːn","試穿","Try on the jacket first."],
+    ["look for","lʊk fɔːr","尋找","I am looking for winter boots."],
+    ["pick up","pɪk ʌp","領取；接","Pick up the package at noon."],
+    ["line up","laɪn ʌp","排隊","Line up at the register."],
+    ["wrap","ræp","包裝","Wrap the gift in red paper."],
+    ["gift card","ɡɪft kɑːrd","禮物卡","A gift card is a safe present."],
+    ["member","ˈmem.bɚ","會員","Members get free shipping."],
+    ["coupon","ˈkuː.pɑːn","優惠券","Use this coupon at checkout."],
+    ["price tag","praɪs tæɡ","價格標籤","Check the price tag."],
+    ["window shopping","ˈwɪn.doʊ ˈʃɑː.pɪŋ","逛街看櫥窗","Window shopping costs nothing."],
+    ["mall rat","mɔːl ræt","愛逛商場的人","Teen mall rats hang out on Fridays."],
+    ["thrift store","θrɪft stɔːr","二手商店","Thrift stores sell cheap clothes."],
+    ["farmers market","ˈfɑːr.mɚz ˈmɑːr.kɪt","農夫市集","The farmers market opens on Saturdays."],
+    ["convenience store","kənˈviː.ni.əns stɔːr","便利商店","The convenience store is open all night."],
+    ["drugstore","ˈdrʌɡ.stɔːr","藥妝店","Buy shampoo at the drugstore."],
+    ["checkout","ˈtʃek.aʊt","結帳櫃檯","Long lines at checkout today."],
+    /* 常用動詞與形容詞 */
+    ["improve","ɪmˈpruːv","改善；進步","Practice improves your speaking."],
+    ["practice","ˈpræk.tɪs","練習","Practice a little every day."],
+    ["remember","rɪˈmem.bɚ","記得","Remember to bring your passport."],
+    ["forget","fɚˈɡet","忘記","Don't forget your keys."],
+    ["understand","ˌʌn.dɚˈstænd","理解","I understand the question now."],
+    ["explain","ɪkˈspleɪn","解釋","Explain it in simple words."],
+    ["describe","dɪˈskraɪb","描述","Describe your research briefly."],
+    ["measure","ˈmeʒ.ɚ","測量","Measure the surface roughness."],
+    ["compare","kəmˈper","比較","Compare the two methods."],
+    ["analyze","ˈæn.əl.aɪz","分析","Analyze the vibration signal."],
+    ["predict","prɪˈdɪkt","預測","The model predicts chatter."],
+    ["optimize","ˈɑːp.tə.maɪz","最佳化","We optimize spindle speed."],
+    ["reduce","rɪˈduːs","減少","Higher speed can reduce chatter."],
+    ["increase","ɪnˈkriːs","增加","Increase the feed rate slowly."],
+    ["adjust","əˈdʒʌst","調整","Adjust the parameters again."],
+    ["control","kənˈtroʊl","控制","Control the cutting force."],
+    ["observe","əbˈzɝːv","觀察","Observe the chip color."],
+    ["record","rɪˈkɔːrd","記錄","Record every experiment."],
+    ["calculate","ˈkæl.kjə.leɪt","計算","Calculate the cutting speed."],
+    ["design","dɪˈzaɪn","設計","Design the fixture first."],
+    ["build","bɪld","建造；建立","Build a small prototype."],
+    ["test","test","測試","Test the system three times."],
+    ["solve","sɑːlv","解決","Solve the problem step by step."],
+    ["prepare","prɪˈper","準備","Prepare your answers early."],
+    ["organize","ˈɔːr.ɡə.naɪz","組織；整理","Organize your notes weekly."],
+    ["manage","ˈmæn.ɪdʒ","管理","Manage your time well."],
+    ["focus","ˈfoʊ.kəs","專注","Focus on one question at a time."],
+    ["concentrate","ˈkɑːn.sən.treɪt","集中注意力","Concentrate during the test."],
+    ["breathe","briːð","呼吸","Breathe slowly before speaking."],
+    ["relax","rɪˈlæks","放鬆","Relax your shoulders."],
+    ["smile","smaɪl","微笑","Smile when you greet them."],
+    ["listen","ˈlɪs.ən","聆聽","Listen to the question fully."],
+    ["repeat","rɪˈpiːt","重複","Please repeat the question."],
+    ["answer","ˈæn.sɚ","回答","Answer in full sentences."],
+    ["ask","æsk","詢問","Ask when you don't understand."],
+    ["wonder","ˈwʌn.dɚ","想知道","I wonder how it works."],
+    ["believe","bɪˈliːv","相信","I believe I can do it."],
+    ["imagine","ɪˈmædʒ.ɪn","想像","Imagine yourself in Canada."],
+    ["expect","ɪkˈspekt","預期","Expect cold weather in January."],
+    ["suppose","səˈpoʊz","假設；猜想","Suppose the tool wears out."],
+    ["realize","ˈriː.ə.laɪz","意識到","I realized my mistake."],
+    ["notice","ˈnoʊ.t̬ɪs","注意到","Notice the change in sound."],
+    ["avoid","əˈvɔɪd","避免","Avoid long pauses."],
+    ["allow","əˈlaʊ","允許","The rule allows two tries."],
+    ["require","rɪˈkwaɪr","需要；要求","The visa requires a medical exam."],
+    ["include","ɪnˈkluːd","包含","The price includes breakfast."],
+    ["contain","kənˈteɪn","含有；容納","The box contains samples."],
+    ["provide","prəˈvaɪd","提供","The school provides housing help."],
+    ["offer","ˈɔː.fɚ","提供；提議","They offer a scholarship."],
+    ["receive","rɪˈsiːv","收到","I received the email yesterday."],
+    ["accept","əkˈsept","接受","She accepted the offer."],
+    ["refuse","rɪˈfjuːz","拒絕","He refused the extra work."],
+    ["consider","kənˈsɪd.ɚ","考慮","Consider all the options."],
+    ["compare prices","kəmˈper ˈpraɪ.sɪz","比價","Compare prices before buying."],
+    ["look forward to","lʊk ˈfɔːr.wɚd tuː","期待","I look forward to the interview."],
+    ["be good at","biː ɡʊd æt","擅長","She is good at machining."],
+    ["be interested in","biː ˈɪn.trə.stɪd ɪn","對…有興趣","I am interested in automation."],
+    ["take part in","teɪk pɑːrt ɪn","參加","Take part in the competition."],
+    ["deal with","diːl wɪð","處理；應對","Deal with stress by running."],
+    ["come up with","kʌm ʌp wɪð","想出","Come up with a better design."],
+    ];
+    /* ================= 情境庫：面試 100 ================= */
+    /* [英文標題, 中文標題, 對方開場, 追問1, 追問2, 實用句1, 實用句2] */
+    const SCENES_IV = [
+    ["Tell Me About Yourself","自我介紹","Hello, welcome. To start, please tell me a little about yourself.","What are you studying right now?","What do you enjoy most about your field?","I am a third-year student majoring in intelligent automation engineering.","In my free time, I enjoy running and learning new skills."],
+    ["Your University and Major","你的學校與科系","Which university do you attend, and what is your major?","Why did you choose this major?","Which course has helped you the most so far?","I study at National Chin-Yi University of Technology.","I chose this major because I love machines and problem solving."],
+    ["From Mold Making to Automation","從模具科到自動化","I see your high school background is in mold making. How did that shape you?","What skills did you carry into university?","Do you still use those skills in the lab?","My mold-making training gave me strong hands-on skills.","It taught me patience and precision."],
+    ["Your Lab Experience","你的實驗室經驗","Tell me about your experience working in a laboratory.","What is your role in the lab?","What have you learned from your advisor?","I joined the lab in my second year.","I help with experiments and data collection."],
+    ["Your Specialty: Machining","你的專長：切削","What is your main specialty in the lab?","Why did you choose machining and cutting?","What is the hardest part of machining for you?","My specialty is machining, especially milling.","I enjoy turning raw metal into precise parts."],
+    ["The Nuremberg Gold Medal","紐倫堡金牌","You won a gold medal in Nuremberg. Congratulations! Tell me about it.","What was the special award for?","How did you feel when your name was called?","Our team won the gold medal and a special award in 2026.","It was one of the proudest moments of my life."],
+    ["Explain Your Invention Simply","用簡單英文介紹你的發明","Explain your milling spindle-speed optimization system in simple words.","What problem does it solve?","Who can benefit from this system?","Our system finds the best spindle speed for milling.","It reduces vibration and improves surface quality."],
+    ["The Problem You Solved","你解決的問題","What problem were you trying to solve with your research?","Why is chatter a serious problem in milling?","How did you know the problem was real?","Chatter damages the surface and shortens tool life.","We wanted stable cutting without slowing production."],
+    ["How Your System Works","你的系統如何運作","Walk me through how your optimization system works, step by step.","What data does the system collect?","How does it decide the best speed?","First, sensors collect vibration data during cutting.","Then the system analyzes the signal and adjusts the speed."],
+    ["The Hardest Moment","最困難的時刻","Tell me about the hardest moment during the project.","What did you do when the results looked wrong?","What did you learn from that moment?","Our early data was noisy and hard to read.","I learned to check the setup before blaming the model."],
+    ["A Mistake You Made","你犯過的錯","Tell me about a mistake you made in the lab.","How did you fix it?","What do you do differently now?","Once I used the wrong tool offset and scrapped a part.","Now I double-check every setting before cutting."],
+    ["Why Canada?","為什麼選擇加拿大","Why do you want to study in Canada?","What attracts you about Canadian universities?","Have you researched any specific schools or labs?","Canada has strong research in manufacturing and automation.","I want to learn in an international environment."],
+    ["Why This Program?","為什麼申請這個計畫","Why did you apply for the Youth Billion Overseas Dream Fund?","What does this opportunity mean to you?","How did you hear about the program?","This program can open doors I cannot open alone.","It supports young people with a dream to learn abroad."],
+    ["What Will You Learn in Canada?","你想在加拿大學什麼","What exactly do you hope to learn during your time in Canada?","Which skills do you want to bring back to Taiwan?","How will you choose your courses there?","I want to learn advanced manufacturing and smart machining.","I also want to improve my academic English."],
+    ["Your Plan in Canada","你在加拿大的計畫","If you are selected, what is your plan for the first month in Canada?","How will you adapt to a new culture?","What challenges do you expect there?","First, I will settle into housing and join orientation.","I plan to visit labs and talk with professors."],
+    ["Bringing Knowledge Back","把所學帶回台灣","How will this experience help Taiwan after you return?","What will you share with your lab mates?","How does it connect to your master's plan?","I will share new methods with my lab and classmates.","Taiwan's machine industry needs smart manufacturing talent."],
+    ["Your Master's Plan at NTUST","台科大碩士計畫","You plan to apply for a master's at NTUST. Why that school?","What topic do you want to research there?","How does Canada prepare you for it?","NTUST has strong engineering programs and industry links.","I want to research thin-wall milling and chatter control."],
+    ["Long-Term Career Goal","長期職涯目標","Where do you see yourself in ten years?","Do you want to work in industry or academia?","What kind of engineer do you want to become?","In ten years, I see myself as a manufacturing engineer.","I hope to lead projects on smart machining."],
+    ["Your Greatest Strength","你最大的優點","What is your greatest strength?","Can you give me a concrete example?","How does this strength help your team?","My greatest strength is persistence.","When an experiment fails, I keep testing until it works."],
+    ["Your Weakness","你的弱點","What is your biggest weakness, honestly?","What are you doing to improve it?","Has it ever affected your work?","My English speaking used to be my weakness.","Now I practice speaking every day."],
+    ["Handling Stress","你如何面對壓力","How do you handle stress before a big competition or exam?","What do you do the night before?","Does running help you?","I break big tasks into small daily goals.","Running clears my mind and lowers stress."],
+    ["Time Management","時間管理","You study, work in a lab, and train English. How do you manage your time?","What do you do when deadlines collide?","Which tool or habit helps you most?","I plan my week every Sunday night.","I protect one hour a day for English."],
+    ["Teamwork Example","團隊合作經驗","Tell me about a time you worked in a team.","What was your role?","How did you handle different opinions?","In the competition team, I handled experiments.","We divided the work by each person's strength."],
+    ["A Conflict in the Team","團隊中的衝突","Tell me about a disagreement in your team and how you solved it.","What did you say to your teammate?","What would you do differently now?","We disagreed about the test method.","We ran both methods and let the data decide."],
+    ["Leadership Moment","領導經驗","Have you ever led a small team or project?","What was the hardest part of leading?","What did your team achieve?","I led a group project in my design course.","I learned that listening matters more than talking."],
+    ["Learning Something New Fast","快速學習新事物","Tell me about a time you had to learn something completely new, fast.","What was your learning strategy?","How did you check your progress?","I learned signal processing for this project.","I studied examples first, then tested small parts."],
+    ["Why Should We Choose You?","為什麼要選你","There are many applicants. Why should we choose you?","What makes your story different?","What will you give back to this program?","I have real results: a working system and an international award.","I will use this chance fully and share it back home."],
+    ["Your English Journey","你的英文學習歷程","Your TOEIC score is 640. How are you improving your English now?","What is your daily practice routine?","What is the hardest part of speaking English for you?","I practice speaking every day with dialogues like this.","I focus on fluency first, then accuracy."],
+    ["A Book or Course That Changed You","影響你的一本書或一堂課","Tell me about a book, course, or teacher that changed how you think.","What did you learn from it?","Do you still use that idea today?","My machining course changed how I see precision.","It taught me that small errors grow into big problems."],
+    ["Failure and Retry","失敗與再試一次","Describe a time you failed and tried again.","What changed in your second attempt?","What does failure mean to you now?","Our first prototype failed every test.","Failure is data; it tells you where to fix."],
+    ["Working With Your Advisor","與指導教授合作","How do you work with your advisor on research?","How do you report problems to her or him?","What feedback changed your work the most?","I report progress to my advisor every week.","Honest reports help my advisor guide me."],
+    ["Research Ethics","研究倫理","What does research honesty mean to you?","What would you do if your data looked too perfect?","Why does it matter in engineering?","Honest data is the base of real research.","If data looks too perfect, I re-run the test."],
+    ["Your Thin-Wall Milling Proposal","你的薄壁銑削計畫","I heard you are planning an NSTC proposal on thin-wall milling. Tell me about it.","Why compare foam and silicone supports?","What will you measure in the experiment?","Thin walls vibrate easily during milling.","We compare foam and silicone supports to reduce chatter."],
+    ["Safety in the Lab","實驗室安全","How do you keep yourself and others safe in the lab?","What do you check before starting a machine?","Have you ever stopped an unsafe operation?","Safety always comes before speed.","I check guards, glasses, and clamps before cutting."],
+    ["Reading Papers in English","閱讀英文論文","How do you read English research papers?","What do you do with new technical words?","Which paper influenced your project?","I read the abstract and figures first.","I keep a notebook of technical phrases."],
+    ["Presenting in English","用英文發表","Have you presented your work in English before?","How do you prepare for questions?","What scares you most about Q&A?","I presented a poster in English once.","I prepare answers for likely questions in advance."],
+    ["Cultural Differences","文化差異","What cultural differences do you expect in Canada?","How will you make friends there?","What Taiwanese culture would you share?","I expect people to be direct but polite.","I would share bubble tea and night market culture."],
+    ["Living Independently","獨立生活","Have you ever lived away from home?","Can you cook and manage money by yourself?","What will you miss most about home?","I live in a dorm during the semester.","I can cook simple meals and keep a budget."],
+    ["Homesickness Plan","想家怎麼辦","If you feel homesick in Canada, what will you do?","Who will you talk to?","What keeps you grounded when you are far from home?","I will video call my family every week.","Joining a student club will help me settle in."],
+    ["Money Management Abroad","在國外的金錢管理","How will you manage money during your stay in Canada?","What will you do if costs are higher than expected?","Do you plan to cook for yourself?","I will track every expense in an app.","Cooking at home saves a lot of money."],
+    ["Winter in Canada","加拿大的冬天","Canadian winters are very cold. How will you prepare?","Have you ever seen snow?","What worries you about the weather?","I will buy a proper winter coat and boots.","I am excited to see real snow for the first time."],
+    ["Making Friends Abroad","在國外交朋友","How will you make friends in a new country?","What activities will you join?","Is small talk easy or hard for you?","I will join a running club and study groups.","Small talk is hard, but I am practicing."],
+    ["Your Running Habit","你的跑步習慣","I heard you run regularly. What does running give you?","How often do you run each week?","Has running changed your studies?","Running gives me energy and clear thinking.","I run three to four times a week."],
+    ["Balancing Health and Study","健康與學業的平衡","How do you balance health and a heavy study load?","What do you eat on a normal school day?","What is your sleep routine?","I keep breakfast simple: black coffee and eggs.","Sleep is part of my study plan, not a reward."],
+    ["A Challenge Outside School","課業之外的挑戰","Tell me about a personal challenge you overcame.","What kept you going?","What did it teach you about yourself?","Balancing lab work and classes was my challenge.","It taught me to ask for help earlier."],
+    ["What Motivates You?","什麼激勵你","What motivates you to keep improving?","Who inspires you the most?","What do you tell yourself on hard days?","My family's support motivates me every day.","On hard days, I tell myself: small steps count."],
+    ["Your Role Model","你的榜樣","Who is your role model in engineering?","What do you learn from that person?","How do you follow their example?","My advisor is my role model.","She checks every detail and never gives up."],
+    ["If You Are Not Selected","如果沒有入選","If you are not selected this time, what will you do?","Will you apply again?","What will you improve before the next chance?","I will keep improving my English and research.","A setback is not the end of the plan."],
+    ["Questions for Us","你有問題要問我們嗎","We are almost done. Do you have any questions for us?","Is there anything else you want us to know?","When would you like to hear the result?","What skills do successful students in this program share?","Thank you for your time today."],
+    ["Closing the Interview","面試收尾","Thank you for your time. Is there anything you want to add before we finish?","What is the one thing you want us to remember about you?","How will you feel after this interview?","Please remember my persistence and my results.","I will keep practicing English every day."],
+    ["Your Hometown","你的家鄉","Tell me about your hometown.","What is it famous for?","Would you recommend visitors to go there?","My hometown is known for its food and friendly people.","Visitors should try the local night market."],
+    ["Your High School Years","你的高中生活","What were your high school years like?","Why did you choose the mold-making track?","What was your favorite school activity?","High school trained my hands and my patience.","I chose mold making because I like building things."],
+    ["Favorite Course","最喜歡的課程","What is your favorite course this year, and why?","What project did you do in it?","What grade do you expect?","My favorite course is CNC machining practice.","We programmed and cut a real part."],
+    ["Least Favorite Course","最不拿手的課程","Which course is the hardest for you?","How are you trying to improve in it?","Do you ask classmates for help?","Control theory is the hardest for me.","I review the math every weekend."],
+    ["Group Project Story","分組報告的故事","Tell me about a group project that went well.","What was your part?","Why did it go well?","Our group built a small automated sorter.","Clear roles made the project smooth."],
+    ["A Presentation That Went Wrong","一次出包的報告","Tell me about a presentation that did not go well.","What went wrong?","How did you recover in the moment?","My slides failed during a class presentation.","I kept talking from memory and finished on time."],
+    ["Learning From Competitions","從比賽中學習","What did the Nuremberg competition teach you beyond engineering?","How was presenting to foreign judges?","Would you join again?","It taught me to explain ideas to non-experts.","Talking with foreign judges improved my English courage."],
+    ["Meeting Foreign Teams","與外國隊伍交流","Did you talk with teams from other countries in Germany?","What did you talk about?","What surprised you about them?","I talked with a team from Poland about their robot.","Their schools give students more project time."],
+    ["Your Workshop Skills","你的工廠技能","What machines can you operate now?","Which one do you like most?","How long did it take to learn?","I can operate milling machines and lathes.","Milling is my favorite because it is flexible."],
+    ["Precision and Patience","精度與耐心","Why do machining people care so much about 0.01 millimeters?","How do you stay patient during long tests?","What happens when you rush?","Small errors stack up and ruin a part.","Rushing is the fastest way to scrap metal."],
+    ["Data and Honesty","數據與誠實","Your advisor says your data is reliable. Why is that?","How do you record your experiments?","What do you do with bad data?","I record raw data before any processing.","Bad data stays in the record with a note."],
+    ["Explaining to Beginners","向新手解釋","How would you explain milling to a ten-year-old?","Can you give a daily-life example?","Why is simple language hard?","Milling is like carving wood, but with metal and a spinning tool.","Simple words force you to truly understand."],
+    ["Your Next Research Step","你的下一步研究","What is the next step for your spindle-speed system?","What new feature do you want to add?","Who will you cooperate with?","Next, we want real-time speed adjustment.","We plan to test it on thinner walls."],
+    ["Industry or Research?","產業還是研究","After your master's, do you prefer industry or research?","Why?","What kind of company or lab do you imagine?","I lean toward industry R&D.","I want my research to solve real factory problems."],
+    ["Taiwan's Machine Industry","台灣的工具機產業","What do you think about Taiwan's machine tool industry?","What is its biggest challenge?","How can young engineers help?","Taiwan is strong in machine tools and parts.","Smart manufacturing is our next challenge."],
+    ["Smart Manufacturing","智慧製造","What does smart manufacturing mean to you?","Can you give one example from your lab?","What skill matters most for it?","Smart manufacturing means machines that sense and adapt.","Our speed optimization system is one example."],
+    ["AI in Machining","AI 在切削的應用","How can AI help machining?","What are its limits today?","Do you trust AI decisions on the shop floor?","AI can predict chatter from vibration data.","But engineers must still check the results."],
+    ["Your Coding Skills","你的程式能力","What programming experience do you have?","Which language do you use for data analysis?","How did you learn it?","I use Python for signal analysis.","I learned it through project work."],
+    ["Math in Engineering","工程中的數學","How important is math in your field?","Which math do you use most?","How do you study it?","Math is the language of engineering.","I use statistics most for experiment design."],
+    ["English for Engineers","工程師的英文","Why is English important for engineers in Taiwan?","When do you use English at work?","How will you keep improving after January?","Manuals, papers, and customers all use English.","I will keep a daily speaking habit."],
+    ["Your Dream Lab","你夢想中的實驗室","Describe your dream laboratory.","What equipment would it have?","Who would work with you there?","My dream lab has smart machines and open data.","Students from different countries would work together."],
+    ["A Skill You Want Next","下一個想學的技能","What new skill do you want to learn next year?","Why that skill?","How will you learn it?","I want to learn advanced CAD simulation.","It will make my fixture designs better."],
+    ["Reading Habit","你的閱讀習慣","Do you read for fun? What kind of books?","What was the last book you finished?","What did you take from it?","I read short English articles every night.","The last book taught me about habit building."],
+    ["Music and Focus","音樂與專注","Do you listen to music while studying?","What kind of music helps you focus?","When do you prefer silence?","I listen to piano music while reading.","For coding, I prefer silence."],
+    ["Your Morning Routine","你的晨間作息","Walk me through your morning routine.","What time do you wake up?","What is the first thing you do?","I wake up at six and run twice a week.","Black coffee and eggs start my school day."],
+    ["A Typical Lab Day","實驗室的一天","Describe a typical day in your lab.","What time do you arrive and leave?","What is the busiest part?","I arrive at nine and set up the machine.","Afternoons are for cutting tests and data."],
+    ["Weekend Life","你的週末生活","What do you usually do on weekends?","Do you rest or keep studying?","What recharges you most?","Weekends are for family and longer runs.","I review the week and plan the next one."],
+    ["Family Support","家人的支持","How does your family support your dream?","What did they say about Canada?","What do you want to tell them?","My family supports my Canada dream fully.","I want to make them proud."],
+    ["Friends and Study Partners","朋友與讀書夥伴","Do your friends share your goals?","How do you help each other?","Do you practice English together?","My friends and I share notes and goals.","We quiz each other in English sometimes."],
+    ["Handling Criticism","面對批評","How do you react when a professor criticizes your work?","Can you give an example?","What do you do with the feedback?","I listen first and take notes.","Criticism shows me the next fix."],
+    ["Asking for Help","開口求助","Is it easy for you to ask for help?","Tell me about a time you asked.","What did you learn?","Asking early saves days of guessing.","My advisor prefers questions over silent mistakes."],
+    ["Deadlines Under Pressure","壓力下的截止日","Tell me about a tight deadline you met.","How did you organize the work?","What did you give up to finish?","We finished the competition report in three days.","I gave up weekend rest, not sleep."],
+    ["Multiple Priorities","同時處理很多事","How do you choose what to do first when everything is urgent?","Can you give a real example?","What can wait, usually?","I rank tasks by deadline and impact.","Messages can wait; machine tests cannot."],
+    ["Your Volunteer Experience","你的志工經驗","Have you done any volunteer or club work?","What did you do there?","What did it teach you?","I helped at a science camp for kids.","Teaching kids taught me patience."],
+    ["Teaching Others","教別人","Have you ever taught a junior student in the lab?","What did you teach?","What is hard about teaching?","I taught a junior how to set tool offsets.","Teaching shows what you do not truly know."],
+    ["Your Biggest Achievement","你最大的成就","What is your biggest achievement so far?","Why does it matter to you?","Who helped you get there?","The Nuremberg gold medal is my biggest achievement.","It proved my work can stand on a world stage."],
+    ["A Goal You Missed","一個沒達成的目標","Tell me about a goal you did not reach.","What went wrong?","What did you change afterward?","I once aimed for TOEIC 750 and got 640.","I changed from reading only to speaking daily."],
+    ["Learning English Speaking","練口說的方法","Speaking is your current focus. How exactly do you practice?","How many minutes a day?","How do you know you are improving?","I practice dialogues and record myself daily.","I compare recordings week by week."],
+    ["Describing Your Personality","形容你的個性","How would your friends describe you in three words?","Do you agree with them?","Which word fits you best?","Friends call me persistent, careful, and cheerful.","Persistent fits me best."],
+    ["Introvert or Extrovert?","內向還是外向","Are you an introvert or an extrovert?","How does that affect your teamwork?","How do you recharge?","I am a quiet extrovert; I like people but need rest.","I recharge by running alone."],
+    ["Working Alone vs Team","獨自工作還是團隊","Do you work better alone or in a team?","When is alone better?","When do you need a team?","Deep analysis is better alone.","Building and testing need a team."],
+    ["Your Communication Style","你的溝通方式","How do you communicate when a project is stuck?","Do you speak up in meetings?","What if your idea is rejected?","I bring data, not just opinions.","If rejected, I ask what evidence would help."],
+    ["Ethics at Work","工作倫理","What would you do if a teammate copied data?","Would you report it?","Why is trust important in a lab?","I would talk to the teammate first.","Trust keeps a lab safe and honest."],
+    ["Your Five-Year Plan","你的五年計畫","What is your five-year plan after graduation?","Where do you want to live?","What degree will you hold?","In five years, I will hold a master's degree.","I want to work on smart machining in Taiwan."],
+    ["If Money Were No Problem","如果錢不是問題","If money were no problem, what would you study or build?","Why that?","Would you still choose engineering?","I would build a teaching lab for high school students.","Yes, engineering is my true interest."],
+    ["Advice to Your Younger Self","給過去自己的建議","What advice would you give your first-year self?","What would you start earlier?","What worry was unnecessary?","Start speaking English from day one.","Do not fear mistakes in front of others."],
+    ["Why Engineering for Girls","女生讀工程","What would you tell a high school girl who fears engineering is not for her?","What was your own experience?","Who encouraged you?","Engineering is for anyone who likes building things.","My mold teacher encouraged me to try."],
+    ["Your Support System","你的支持系統","Who supports you when things get hard?","How do they help, exactly?","How do you thank them?","My family and advisor support me most.","I thank them by sharing good results."],
+    ["Adapting to Change","適應變化","Tell me about a big change you adapted to.","What was hard at first?","What helped you adjust?","Moving from mold making to automation was a change.","Project work helped me adjust quickly."],
+    ["A New Country's Classroom","國外課堂的想像","How do you imagine classes in Canada differ from Taiwan?","What will you do if you cannot follow the lecture?","Will you ask questions in class?","I imagine more discussion and group work.","I will record lectures and review the same day."],
+    ["Group Work With Foreign Students","與外國學生分組","How will you handle group work with students from many countries?","What if someone does not do their part?","How will you share your ideas clearly?","I will set roles and deadlines early.","Clear short sentences help everyone."],
+    ["Your Research in One Sentence","一句話講你的研究","In one sentence, what is your research about?","Can you say it in even simpler words?","Why does it matter to a factory owner?","I make milling faster and smoother by choosing the right speed.","It saves tools, time, and money."],
+    ["Explaining Chatter","解釋顫振","Explain chatter to me like I am a beginner.","What does it sound like?","How do you detect it?","Chatter is bad vibration between tool and workpiece.","It sounds sharp and leaves wavy marks."],
+    ["Explaining Spindle Speed","解釋主軸轉速","What is spindle speed, in simple English?","What happens if it is too high or too low?","How do you choose it now?","Spindle speed is how fast the tool spins.","The wrong speed causes heat or vibration."],
+    ["Foam vs Silicone Support","發泡與矽膠支撐","Your new proposal compares foam and silicone. Why these two materials?","What do you expect to find?","What is the risk of this design?","Foam is light; silicone adds damping.","We expect silicone to cut vibration more."],
+    ["Graded Support Idea","漸變剛性支撐的想法","You mentioned graded support as a future idea. Explain it.","Why is uniform support not ideal for a blade?","When will you test it?","A blade tip is weak but the root is stiff.","Graded support matches stiffness to each part."],
+    ["Measuring Success","如何衡量成功","How will you know your Canada trip was a success?","What will you bring back, besides knowledge?","How will you share it?","Success means new skills and a clear master's topic.","I will give a talk to share what I learned."],
+    ["One More Chance to Shine","最後補充的機會","Before we end, tell me one thing you really want me to know.","Why is it important to you?","Thank you. Any final words?","I finish what I start, even when it is hard.","Thank you for considering my application."],
+    ];
+    /* ================= 情境庫：日常生活 100 ================= */
+    const SCENES_DY = [
+    ["Meeting a New Classmate","認識新同學","Hi there! I don't think we've met. I'm Alex, from Toronto.","Are you new to this school too?","Which program are you in?","Hi, I'm Yuxin. Nice to meet you.","I'm in the automation engineering program."],
+    ["Small Talk About Weather","聊聊今天的天氣","Cold morning, isn't it? I heard it might snow later.","Do you get snow like this back home?","How are you handling the winter so far?","It's freezing today, isn't it?","I'm still getting used to the cold."],
+    ["Ordering Coffee","在咖啡店點餐","Hi! What can I get for you today?","Would you like that hot or iced?","Anything to eat with that?","A medium latte, please, no sugar.","That's all, thank you."],
+    ["At the Bubble Tea Shop","在手搖飲店","Welcome! What size would you like?","How sweet? We have full, half, and less sugar.","Ice level: regular, less, or no ice?","Half sugar and less ice, please.","Can I have it with pearls?"],
+    ["Ordering at a Restaurant","在餐廳點餐","Good evening. Are you ready to order?","Would you like the soup or salad to start?","How would you like your steak cooked?","I'll have the grilled chicken, please.","Could we have some water first?"],
+    ["Asking About the Menu","詢問菜單內容","Excuse me, what does this dish come with?","Is the soup spicy?","Do you have any vegetarian options?","What do you recommend today?","I'll go with your recommendation."],
+    ["Splitting the Bill","分攤帳單","That dinner was great. Shall we split the bill?","Do you want to pay by card or cash?","How much tip should we leave?","Let's split it evenly.","I'll cover the tip this time."],
+    ["Buying a Transit Pass","買交通月票","Hi, I'd like a monthly transit pass, please.","Is there a student discount?","Can I pay by credit card?","A monthly pass, please.","Does it cover buses and the subway?"],
+    ["Asking for Directions","問路","Excuse me, how do I get to the central library?","Is it within walking distance?","Which bus should I take?","Go straight and turn left at the lights.","Thank you, that helps a lot."],
+    ["On the Bus","在公車上","Excuse me, does this bus go downtown?","Could you tell me when we reach Queen Street?","Is this seat taken?","Does this bus go to the university?","Please let me know at my stop."],
+    ["Taking a Taxi","搭計程車","Where to?","Do you want the highway or the city streets?","That'll be about twenty minutes in this traffic.","To the airport, please.","Can you open the trunk for my suitcase?"],
+    ["Renting a Bike","租腳踏車","Hi, I'd like to rent a bike for the day.","Do you have helmets?","What time do I need to bring it back?","One bike for the whole day, please.","Is there a bike path near the river?"],
+    ["At the Airport Check-in","機場報到","Good morning. May I see your passport?","Are you checking any bags?","Window or aisle seat?","Just one bag to check, please.","A window seat, if possible."],
+    ["Going Through Security","過安檢","Please take off your shoes and belt.","Laptops go in a separate bin.","Do you have any liquids in your bag?","Is this your bag, officer?","I have no liquids with me."],
+    ["Boarding the Plane","登機時","Now boarding group three.","Can I see your boarding pass?","Your seat is 24A, on the left.","Excuse me, is this the line for Toronto?","I think this is my seat."],
+    ["Talking to a Seatmate","跟鄰座聊天","Long flight, huh? Are you heading home or visiting?","What brings you to Canada?","First time flying this route?","I'm going to study in Canada.","Have you been to Taiwan before?"],
+    ["Hotel Check-in","飯店入住","Good afternoon, I have a reservation under Lin.","Could I have a room on a quiet floor?","Is breakfast included?","I booked for three nights.","What time is check-out?"],
+    ["Asking the Hotel for Help","請飯店幫忙","Excuse me, the air conditioner in my room is noisy.","Could I get two extra towels?","Is there a laundry service?","The Wi-Fi isn't working in my room.","Could you call a taxi for six tomorrow?"],
+    ["Viewing an Apartment","看租屋","Hi, I'm here to see the apartment.","Is heating included in the rent?","How far is the bus stop?","When could I move in?","Is the place furnished?"],
+    ["Talking to a Landlord","跟房東談租屋","Thanks for showing me the place. A few questions...","What's the policy on guests?","Who do I call if something breaks?","Is it okay to cook with strong spices?","The rent works for me."],
+    ["Meeting Your Roommate","見新室友","Hey, you must be my new roommate! Welcome.","Do you mind if I ask about your schedule?","How should we split the cleaning?","Hi! I'm Yuxin. I study engineering.","I'm an early riser, hope that's okay."],
+    ["Cooking Together","跟室友一起煮飯","I'm making dumplings tonight. Want to join?","Can you chop the cabbage while I mix the filling?","Do you like spicy food?","That sounds great, I'd love to help.","I'll wash the dishes after."],
+    ["Grocery Shopping Questions","超市採買詢問","Excuse me, where can I find rice?","Are these eggs on sale this week?","Do you carry tofu?","Which aisle has the noodles?","Thank you for your help."],
+    ["At the Farmers Market","在農夫市集","Your tomatoes look great. How much are they?","Are these apples from your farm?","Can I try a sample?","I'll take two pounds, please.","Do you come here every Saturday?"],
+    ["Buying Winter Clothes","買冬季衣物","I need a warm winter jacket.","Do you have this in a smaller size?","Is this jacket waterproof?","Winters here are new to me.","This one feels warm enough."],
+    ["Trying On Shoes","試穿鞋子","Can I try these boots in size seven?","They feel a bit tight in the front.","Do you have a wider fit?","I need boots for snow.","These fit perfectly, I'll take them."],
+    ["At the Pharmacy","在藥局","Hi, I have a bad cold. What do you recommend?","Does this medicine make you sleepy?","Do I need a prescription for this?","Something for a headache, please.","How often should I take it?"],
+    ["Seeing a Doctor","看醫生","What seems to be the problem today?","How long have you felt this way?","Are you allergic to any medicine?","I've had a sore throat for three days.","It hurts when I swallow."],
+    ["At the Dentist","看牙醫","Open wide, please. When did the pain start?","Do you floss every day?","We'll take an X-ray first.","The pain started last week.","It hurts when I drink cold water."],
+    ["Getting a Haircut","剪頭髮","What are we doing today?","How much off the top?","Would you like it shorter on the sides?","Just a trim, please.","Keep the length, just clean it up."],
+    ["Joining a Gym","加入健身房","Hi, I'd like to know about memberships.","Is there a student rate?","Can I try a class before joining?","What are your opening hours?","Do you have dumbbells and treadmills?"],
+    ["Talking to a Running Partner","跟跑友聊天","Great pace! Do you run this trail often?","Are you training for a race?","Mind if I run with you for a bit?","I run here three times a week.","I'm training for a 10K."],
+    ["Borrowing a Book","在圖書館借書","Hi, can I borrow this book with my student card?","How long can I keep it?","Can I renew it online?","Where is the engineering section?","Thank you, that's all."],
+    ["Study Group Chat","讀書會聊天","Hey everyone, should we start with chapter four?","Who wants to explain the first problem?","When is our next meeting?","I got stuck on problem three.","Can someone check my answer?"],
+    ["Asking a Professor a Question","下課問教授問題","Professor, could I ask about today's lecture?","I didn't understand the second formula.","Will this be on the exam?","Could you explain that part again?","Thank you, that makes sense now."],
+    ["Emailing About a Late Assignment","寫信說明作業遲交","(Imagine you're speaking to your professor) Hi Professor, about the assignment due today...","What happened with your file?","When can you hand it in?","My file got corrupted last night.","I can submit it by tomorrow noon."],
+    ["Phone Call to Book a Table","打電話訂位","Hello, I'd like to book a table for Friday night.","For how many people?","What time works for you?","A table for four at seven, please.","The name is Lin. Thank you."],
+    ["Ordering Pizza by Phone","電話訂披薩","Thanks for calling Mario's Pizza. Pickup or delivery?","What size and toppings?","Any drinks with that?","A large pepperoni for delivery, please.","How long will it take?"],
+    ["Calling About a Lost Item","打電話找遺失物","Hi, I think I left my umbrella on the bus.","It was the 8:15 bus to downtown.","It's a dark blue umbrella.","Has anyone turned one in?","I can come pick it up today."],
+    ["At the Post Office","在郵局寄包裹","I'd like to send this package to Taiwan.","How long does shipping take?","Which option is the cheapest?","Do I need a customs form?","Yes, I'll fill it out now."],
+    ["Opening a Bank Account","開銀行帳戶","Hi, I'd like to open a student account.","What documents do I need?","Is there a monthly fee?","I'm an international student.","Can I get a debit card today?"],
+    ["Exchanging Money","換匯","Hi, I'd like to exchange some money.","What's the rate for Canadian dollars today?","Is there a service fee?","Two hundred US dollars, please.","Thank you very much."],
+    ["Buying a SIM Card","買電話卡","Hi, I just arrived and need a SIM card.","What's the cheapest monthly plan?","How much data does it include?","Does it work across Canada?","I'll take the student plan."],
+    ["Fixing a Phone Problem","修手機","My phone screen cracked yesterday.","How much would a repair cost?","How long will it take?","Will my data stay safe?","Can I get it back today?"],
+    ["At a Cafe With a Friend","跟朋友在咖啡廳","This place is cozy. What are you getting?","Have you tried their cinnamon rolls?","How are your classes going?","I'll try the cinnamon roll then.","Classes are busy but good."],
+    ["Planning a Weekend Trip","規劃週末旅行","We have a long weekend coming. Any ideas?","Niagara Falls is only two hours away.","Should we rent a car or take the bus?","Niagara Falls sounds amazing.","Let's leave early Saturday."],
+    ["Visiting a Museum","參觀博物館","Two tickets, please.","Is there a student discount?","What time does the special exhibit close?","Can I take photos inside?","Where is the gift shop?"],
+    ["Watching a Hockey Game","看冰球比賽","Have you ever watched hockey live?","Our seats are up high but the view is fine.","Who are you cheering for?","This is my first hockey game.","The crowd is so loud and fun."],
+    ["Inviting a Friend to Dinner","邀朋友來吃飯","I'm cooking Taiwanese food on Saturday. Want to come?","Any allergies I should know about?","Come around six.","You have to try my beef noodles.","Just bring a drink if you like."],
+    ["Declining an Invitation Politely","禮貌婉拒邀請","Thanks for inviting me to the party...","I have an exam the next morning.","Can we meet another time?","I'd love to, but I have to study.","Rain check? Next week works better."],
+    ["Making Weekend Plans","約週末活動","What are you up to this weekend?","A group of us is going hiking on Sunday.","Want to join us?","Hiking sounds great.","What time should I be ready?"],
+    ["Talking About Hobbies","聊興趣嗜好","So, what do you do for fun?","How long have you been running?","Do you play any instruments?","Running is my main hobby.","I also like cooking on weekends."],
+    ["Talking About Family","聊家人","Do you have any brothers or sisters?","What do your parents do?","Do you miss them a lot?","I'm an only child.","My parents run a small shop."],
+    ["Talking About Hometown Food","聊家鄉美食","What's the food like in your hometown?","Is there a dish you really miss?","Can you find the ingredients here?","I miss beef noodle soup the most.","The night markets are unbeatable."],
+    ["Complaining About the Cold","抱怨天氣太冷","Okay, minus twenty is no joke.","How do people dress for this?","When does spring actually come?","My hands went numb in five minutes.","I need warmer gloves."],
+    ["Asking About Canadian Customs","問加拿大習俗","Is it true you should tip at cafes too?","How do people greet each other here?","What should I bring to a house party?","I don't want to be rude by accident.","Thank you for explaining."],
+    ["In a Group Project Meeting","分組會議","Okay team, let's divide the work.","Who's good at slides?","When should we meet again?","I can do the data analysis part.","Let's meet again on Thursday."],
+    ["Asking a Classmate for Notes","跟同學借筆記","Hey, I missed class yesterday. Could I see your notes?","Was there any homework?","Did the professor mention the exam?","I'll return them tomorrow, promise.","You're a lifesaver, thanks."],
+    ["At the Campus Bookstore","在校園書店","Hi, I'm looking for the thermodynamics textbook.","Is there a used copy?","Can I return it if it's the wrong edition?","It's for MECH 210.","A used copy would be great."],
+    ["Printing at the Library","在圖書館列印","Excuse me, how do I print here?","Do I need my student card?","How much per page?","My document is twenty pages.","Thank you, I got it."],
+    ["Lost on Campus","在校園迷路","Excuse me, I'm looking for the engineering building.","Is it far from here?","Which way is the main gate?","I'm new here, sorry.","Thank you, I'll find it."],
+    ["Joining a Club","參加社團","Hi, I'm interested in the running club.","When do you usually meet?","Do beginners join too?","Do I need to sign up online?","See you at the next run."],
+    ["Talking to a TA","跟助教討論","Hi, I have a question about problem set three.","I keep getting a different answer.","Where did I go wrong?","Could you check my steps?","Ah, I see my mistake now."],
+    ["Returning an Item","退貨","Hi, I'd like to return this jacket.","It's too big, and I have the receipt.","Can I exchange it instead?","I bought it last week.","A smaller size would be perfect."],
+    ["Asking About a Sale","詢問特賣","Excuse me, when does this sale end?","Is the discount on all items?","Can I use my student card too?","This is exactly what I need.","I'll take two, then."],
+    ["At the Checkout","在結帳櫃檯","Did you find everything okay?","Do you need a bag?","Cash or card?","Card, please.","No bag, I brought my own."],
+    ["Reporting a Problem at Home","跟房東報修","Hi, this is Yuxin from unit 302.","The kitchen faucet keeps leaking.","When could someone come fix it?","It's getting worse today.","Thank you for your help."],
+    ["Paying Rent","繳房租","Hi, I'm here to pay this month's rent.","Can I pay by e-transfer?","Could I get a receipt?","Here is the full amount.","See you next month."],
+    ["Noise From Neighbors","鄰居太吵","Excuse me, sorry to bother you.","The music is a bit loud tonight.","I have an early exam tomorrow.","Could you turn it down a little?","Thank you so much."],
+    ["Asking a Neighbor for Help","請鄰居幫忙","Hi, I'm locked out of my apartment.","Could I wait in the hallway and use your phone?","My landlord is on the way.","Thank you, you're very kind.","I'll be quick."],
+    ["Getting a Package","收包裹","Hi, I got a notice about a package.","It's under the name Yuxin Lin.","Do I need to sign?","Here's my ID.","Thank you very much."],
+    ["Taking the Train","搭火車旅行","Two tickets to Montreal, please.","Is there a quiet car?","Which platform does it leave from?","The morning train, if possible.","Can I change the time later?"],
+    ["Missing a Bus","錯過公車","Oh no, was that the number 12 bus?","When is the next one?","Is there another route downtown?","I might be late for class.","Thanks, I'll take the subway instead."],
+    ["Car Trouble","車子出問題","Excuse me, my car won't start.","Could you help me with a jump start?","I think the battery is dead.","Thank you, I really appreciate it.","I'll get it checked today."],
+    ["At the Gas Station","在加油站","Fill it up with regular, please.","Can I pay inside?","Where's the air pump for tires?","Do you sell windshield washer fluid?","Thanks, have a good day."],
+    ["Booking a Flight Online","線上訂機票","(Talk it through) I'm comparing flights to Vancouver...","This one has a long layover.","The cheaper flight lands at midnight.","I'll choose the direct flight.","Window seat, definitely."],
+    ["Changing a Flight","更改航班","Hi, I need to change my flight.","Is there a change fee?","What flights are available on Friday?","Something came up at school.","The evening flight works."],
+    ["Asking About Baggage","詢問行李規定","Excuse me, what's the baggage allowance?","Is a carry-on included?","My bag might be a bit heavy.","Can I pay for extra weight now?","Thank you for checking."],
+    ["Ordering Room Service","叫客房服務","Hello, I'd like to order dinner to room 512.","The tomato soup and a salad, please.","How long will it take?","Can you charge it to my room?","Thank you very much."],
+    ["Sightseeing Small Talk","觀光閒聊","Beautiful view, right? First time here?","Where are you visiting from?","How long are you staying?","I'm from Taiwan, studying here.","Any places you'd recommend?"],
+    ["Taking Photos for Tourists","幫遊客拍照","Excuse me, could you take a photo of us?","Just press this button.","One more, please?","Thank you so much.","Have a great trip."],
+    ["At a Concert","在演唱會","Great seats! Have you seen them live before?","What time does it start?","Should we grab drinks first?","This is my favorite band.","I know all the words."],
+    ["Buying Movie Tickets","買電影票","Two tickets for the seven o'clock show, please.","Are there seats in the middle?","Is the student discount valid tonight?","Popcorn, medium, please.","Enjoy the movie."],
+    ["Talking About a Movie","聊電影","So, what did you think of the movie?","The ending surprised me.","Would you watch it again?","The main actor was amazing.","I almost cried at the end."],
+    ["Weather Chat With a Cashier","跟店員聊天气","Busy day today, huh?","I think the snow is finally stopping.","Stay warm out there.","Have a nice day.","You too, thanks."],
+    ["Helping a Tourist","幫助觀光客","You look a bit lost. Can I help?","The station is two blocks that way.","Are you here on holiday?","Let me show you on the map.","Enjoy your stay in the city."],
+    ["Asking to Borrow a Charger","借充電器","Excuse me, my phone is about to die.","Do you have an iPhone charger I could borrow?","Ten minutes is enough.","Thank you, you're saving my day.","I'll be right here."],
+    ["Making a Doctor's Appointment","預約看診","Hello, I'd like to make an appointment.","It's for a sore throat and a fever.","Is anything available tomorrow?","Morning works best for me.","My name is Yuxin Lin."],
+    ["At the Eye Doctor","看眼科","I've been getting headaches when I read.","How often do you wear your glasses?","Let's check your vision first.","My eyes feel tired at night.","I read a lot for school."],
+    ["Talking About Sleep","聊睡眠","You look tired. Did you sleep okay?","I was up late finishing a report.","What helps you fall asleep?","I need at least seven hours.","No coffee after three for me."],
+    ["Discussing a Diet Plan","聊飲食計畫","I'm trying to eat healthier this semester.","More vegetables, less fried food.","Do you meal prep?","I cook twice a week and store meals.","Eggs and chicken for protein."],
+    ["Celebrating a Friend's Birthday","慶祝朋友生日","Happy birthday! I got you a little something.","Make a wish before you blow the candles.","The cake looks amazing.","Many happy returns.","Let's take a group photo."],
+    ["Congratulating a Friend","祝賀朋友","I heard you passed the exam. Congratulations!","You worked so hard for it.","We should celebrate this weekend.","Dinner is on me.","You really earned it."],
+    ["Comforting a Friend","安慰朋友","Hey, you seem down. Want to talk about it?","It's okay to feel that way.","I'm here if you need anything.","Let's go for a walk.","Things will get better."],
+    ["Saying Goodbye at the Airport","機場送別","I can't believe you're leaving already.","Keep in touch, okay?","Message me when you land.","I'll miss you a lot.","Come back and visit soon."],
+    ["Asking About Wi-Fi","詢問 Wi-Fi","Excuse me, is there Wi-Fi here?","What's the password?","Is it free for customers?","The network name is CafeGuest.","Thank you, I'm connected now."],
+    ["In a Video Call With Family","跟家人視訊","Hi Mom! Can you hear me okay?","It's snowing here today, look.","How is everyone at home?","I miss your cooking so much.","I'll call again on Sunday."],
+    ["Buying a Train Monthly Pass","買火車月票","Hi, I'd like a monthly pass for zone two.","Does it start today?","Can I load it on this card?","I take the train to campus daily.","Perfect, thank you."],
+    ["Talking About a Part-Time Job","聊打工","Do you work part-time during the semester?","How many hours a week?","Does it affect your studies?","I work at a cafe on weekends.","It helps with my living costs."],
+    ["Asking for a Recommendation Letter","請教授寫推薦信","Professor, I'm applying for a program in Canada.","Would you be willing to write me a recommendation letter?","The deadline is January 15.","I can send you my resume and draft.","Thank you so much for your support."],
+    ["At the Immigration Office","在移民局辦文件","Hi, I'm here to extend my study permit.","I brought my passport and enrollment letter.","How long will the process take?","Is anything else missing?","Thank you for your help."],
+    ["Celebrating the New Year","慶祝新年","Happy New Year! Any resolutions this year?","I'm going to speak English every day.","What about you?","Let's keep each other on track.","Cheers to a great year."],
+    ];
+    /* ================= 每日輪換 ================= */
+    const PER_WORDS = 70, PER_IV = 15, PER_DY = 15;
+    function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+    function shuffledIdx(n, seed){ const r=mulberry32(seed); const a=Array.from({length:n},(_,i)=>i); for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1)); const t=a[i];a[i]=a[j];a[j]=t;} return a; }
+    function dayNumberOf(d){ return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/86400000); }
+    const BASE_DAY = dayNumberOf(new Date(2026,0,1));
+    function mod(a,n){ return ((a%n)+n)%n; }
+    function pickDaily(poolSize, perDay, relDay, seedSalt){
+      const cycle = Math.max(1, Math.floor(poolSize/perDay));
+      const block = Math.floor(relDay/cycle), within = mod(relDay, cycle);
+      const order = shuffledIdx(poolSize, block*100003 + seedSalt);
+      return order.slice(within*perDay, within*perDay+perDay);
+    }
+    function setFor(relDay){
+      return {
+        words: pickDaily(WORDS.length, PER_WORDS, relDay, 11).map(i=>WORDS[i]),
+        iv: pickDaily(SCENES_IV.length, PER_IV, relDay, 23).map(i=>SCENES_IV[i]),
+        dy: pickDaily(SCENES_DY.length, PER_DY, relDay, 47).map(i=>SCENES_DY[i])
+      };
+    }
+    /* ================= 發音 ================= */
+    let enVoice = null, ttsUnlocked = false, speakWatchdog = null;
+    function pickVoice(){
+      if (!("speechSynthesis" in window)) return;
+      try {
+        const vs = speechSynthesis.getVoices();
+        const en = vs.filter(v=>/^en[-_]/i.test(v.lang||""));
+        enVoice = en.find(v=>/en[-_]US/i.test(v.lang)) || en[0] || vs[0] || null;
+      } catch(e){}
+    }
+    if ("speechSynthesis" in window){
+      pickVoice(); speechSynthesis.onvoiceschanged = pickVoice;
+      setTimeout(pickVoice, 300); setTimeout(pickVoice, 1200);
+    }
+    function setSoundStatus(text, cls){
+      const el = document.getElementById("soundStatus"); if (!el) return;
+      el.textContent = text; el.className = "sound-status" + (cls ? " "+cls : "");
+    }
+    function showSoundHelp(){ const h = document.getElementById("soundHelp"); if (h) h.hidden = false; }
+    /* 手機（尤其 iOS / App 內建瀏覽器）要先有一次點擊，朗讀才被允許出聲：
+       第一次碰到頁面時先喚醒語音引擎。 */
+    function unlockTTS(){
+      if (!("speechSynthesis" in window)) return;
+      try {
+        speechSynthesis.resume();
+        if (!ttsUnlocked){
+          ttsUnlocked = true;
+          const u = new SpeechSynthesisUtterance(" "); u.volume = 0; u.rate = 1;
+          speechSynthesis.speak(u);
+        }
+      } catch(e){}
+    }
+    document.addEventListener("pointerdown", unlockTTS);
+    document.addEventListener("click", unlockTTS);
+    function speakNow(text, rate){
+      pickVoice();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US"; if (enVoice) u.voice = enVoice;
+      u.rate = rate || 0.95; u.volume = 1; u.pitch = 1;
+      let started = false;
+      u.onstart = ()=>{ started = true; setSoundStatus("🔊 正在播放…如果還是聽不到，先檢查手機靜音開關和音量。", "ok"); };
+      u.onend = ()=>{ if (speakWatchdog){ clearTimeout(speakWatchdog); speakWatchdog = null; } };
+      u.onerror = (e)=>{
+        if (e.error === "canceled" || e.error === "interrupted") return;
+        setSoundStatus("朗讀被瀏覽器擋下了（"+e.error+"）。請照下面檢查步驟處理。", "bad");
+        showSoundHelp();
+      };
+      try { speechSynthesis.resume(); } catch(e){}
+      speechSynthesis.speak(u);
+      if (speakWatchdog) clearTimeout(speakWatchdog);
+      speakWatchdog = setTimeout(()=>{
+        speakWatchdog = null;
+        if (!started && !speechSynthesis.speaking){
+          setSoundStatus("按下去了但沒有聲音——多半是靜音開關、音量，或 App 內建瀏覽器擋住。請照下面檢查步驟處理。", "bad");
+          showSoundHelp();
+        }
+      }, 1600);
+    }
+    function speak(text, rate){
+      if (!text) return;
+      if (!("speechSynthesis" in window)){
+        setSoundStatus("這個瀏覽器不支援朗讀，請改用 Safari 或 Chrome 開啟本頁。", "bad");
+        showSoundHelp(); return;
+      }
+      unlockTTS();
+      try {
+        /* cancel() 後立刻 speak() 在手機 Chrome / iOS 會把新句子一起取消，
+           所以正在播的時候要先停、等一下再唸。 */
+        if (speechSynthesis.speaking || speechSynthesis.pending){
+          speechSynthesis.cancel();
+          setTimeout(()=>speakNow(text, rate), 100);
+        } else {
+          speakNow(text, rate);
+        }
+      } catch(e){ speakNow(text, rate); }
+    }
+    /* ================= 介面狀態 ================= */
+    const $ = id => document.getElementById(id);
+    let viewOffset = 0; // 0 = 今天，-1 = 昨天…
+    let currentSet = null, currentScene = null, chatStep = 0, doneScenes = new Set();
+    const WD = ["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+    function dateOfOffset(off){ const d = new Date(); d.setDate(d.getDate()+off); return d; }
+    function fmtDate(d){ return d.getFullYear()+" 年 "+(d.getMonth()+1)+" 月 "+d.getDate()+" 日"; }
+
+    function renderDay(){
+      const d = dateOfOffset(viewOffset);
+      const rel = dayNumberOf(d) - BASE_DAY;
+      currentSet = setFor(rel);
+      $("dateBig").textContent = (d.getMonth()+1)+"/"+d.getDate();
+      $("dateSub").textContent = fmtDate(d)+" · "+WD[d.getDay()];
+      $("countBreak").textContent = "：單字 "+PER_WORDS+" 個 · 面試情境 "+PER_IV+" 個 · 日常情境 "+PER_DY+" 個";
+      $("viewing").innerHTML = viewOffset===0 ? "正在看：<b>今天</b>的內容" : "正在看：<b>"+Math.abs(viewOffset)+" 天前</b>的內容（複習）";
+      $("nextDay").disabled = viewOffset>=0;
+      $("todayBtn").disabled = viewOffset===0;
+      $("bankNote").textContent = "題庫共 "+WORDS.length+" 個單字、"+(SCENES_IV.length+SCENES_DY.length)+" 個對話情境（面試 "+SCENES_IV.length+" · 日常 "+SCENES_DY.length+"），依日期自動輪換，每天都是新的一批。";
+      $("wCount").textContent = PER_WORDS;
+      $("sCount").textContent = PER_IV+PER_DY;
+      renderWords(); renderScenes();
+    }
+    function renderWords(){
+      const hide = $("hideZh").checked;
+      $("wordGrid").parentElement.classList.toggle("hide-zh", hide);
+      document.querySelector("#tab-words").classList.toggle("hide-zh", hide);
+      $("wordGrid").innerHTML = currentSet.words.map((w,i)=>
+        '<div class="wcard"><div class="w"><span>'+w[0]+'</span><span class="ipa">/'+w[1]+'/</span></div>'+
+        '<div class="zh">'+w[2]+'</div><div class="ex en">“'+w[3]+'”</div>'+
+        '<div class="row"><button type="button" data-say="'+i+'">🔊 單字</button><button type="button" data-sayex="'+i+'">🔊 例句</button></div></div>'
+      ).join("");
+      $("wordGrid").querySelectorAll("[data-say]").forEach(b=>b.addEventListener("click",()=>speak(currentSet.words[+b.dataset.say][0],0.85)));
+      $("wordGrid").querySelectorAll("[data-sayex]").forEach(b=>b.addEventListener("click",()=>speak(currentSet.words[+b.dataset.sayex][3],0.95)));
+    }
+    function sceneCard(s, cat, idx){
+      const key = cat+":"+s[0];
+      return '<button type="button" class="scard'+(doneScenes.has(key)?" done":"")+'" data-cat="'+cat+'" data-idx="'+idx+'">'+
+        '<div class="t-en">'+s[0]+'</div><div class="t-zh">'+s[1]+'</div>'+
+        '<div class="open en">“'+s[2]+'”</div><div class="go">'+(doneScenes.has(key)?"✓ 練過了 · 再練一次 →":"開始對話 →")+'</div></button>';
+    }
+    function renderScenes(){
+      $("ivGrid").innerHTML = currentSet.iv.map((s,i)=>sceneCard(s,"iv",i)).join("");
+      $("dyGrid").innerHTML = currentSet.dy.map((s,i)=>sceneCard(s,"dy",i)).join("");
+      document.querySelectorAll(".scard").forEach(c=>c.addEventListener("click",()=>{
+        const s = c.dataset.cat==="iv" ? currentSet.iv[+c.dataset.idx] : currentSet.dy[+c.dataset.idx];
+        startScene(s, c.dataset.cat);
+      }));
+    }
+    /* ================= 對話引擎 ================= */
+    const REACTIONS = ["Good, I see.","Nice, thanks for sharing.","That makes sense.","Great, tell me more.","Interesting! Go on.","Okay, I understand."];
+    const FIXES = [
+      [/\bi am agree\b/i, "I agree", "agree 前面不用加 am：直接說 I agree。"],
+      [/\bi very like\b/i, "I really like", "「很喜歡」用 really like，不要用 very like。"],
+      [/\bmore better\b/i, "better", "better 本身就是比較級，不用再加 more。"],
+      [/\bdiscuss about\b/i, "discuss", "discuss 後面直接接事情，不用 about。"],
+      [/\bhe don't\b|\bshe don't\b|\bit don't\b/i, "doesn't", "第三人稱單數用 doesn't。"],
+      [/\bi didn't went\b|\bi didn't came\b|\bi didn't saw\b/i, "didn't + 原形動詞", "didn't 後面要用原形動詞，例如 didn't go。"],
+      [/\bmarried with\b/i, "married to", "結婚的對象用 married to。"],
+      [/\bdepend of\b/i, "depend on", "depend 後面固定接 on。"],
+      [/\blisten music\b/i, "listen to music", "listen 後面要加 to 再接對象。"],
+      [/\bi am study\b/i, "I study / I am studying", "「我讀…」用 I study；進行式要加 -ing。"],
+      [/\bhow to say\b/i, "How do you say … ?", "問「怎麼說」用 How do you say … in English?"],
+      [/\bvery much happy\b/i, "very happy", "very 直接放在形容詞前面就好。"]
+    ];
+    function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+    function addMsg(who, text, cls){
+      const box = $("msgs");
+      const div = document.createElement("div"); div.className = "msg "+cls;
+      div.innerHTML = '<div class="who">'+who+'</div><div class="en"></div>';
+      div.querySelector(".en").textContent = text;
+      if (cls==="partner"){ const b=document.createElement("button"); b.type="button"; b.className="speak"; b.textContent="🔊 再聽一次"; b.addEventListener("click",()=>speak(text)); div.appendChild(b); }
+      box.appendChild(div); box.scrollTop = box.scrollHeight;
+    }
+    function addFix(original){
+      for (const [re, better, note] of FIXES){
+        if (re.test(original)){
+          const box = $("msgs"); const div = document.createElement("div"); div.className="fix";
+          div.innerHTML = "<b>更自然的說法：</b><span class='en'></span><br><span></span>";
+          div.querySelector(".en").textContent = better; div.querySelectorAll("span")[1].textContent = note;
+          box.appendChild(div); box.scrollTop = box.scrollHeight; return;
+        }
+      }
+    }
+    function partnerSay(text){ addMsg(currentScene.cat==="iv" ? "INTERVIEWER" : "PARTNER", text, "partner"); if ($("autoSpeak").checked) speak(text); }
+    function startScene(s, cat){
+      currentScene = { data:s, cat:cat }; chatStep = 0;
+      switchTab("chat");
+      $("chatTitle").innerHTML = "";
+      const t = document.createElement("span"); t.innerHTML = (cat==="iv"?"面試情境 · ":"日常情境 · ")+'<span class="en"></span> '+esc(s[1]);
+      t.querySelector(".en").textContent = s[0]; $("chatTitle").appendChild(t);
+      $("msgs").innerHTML = "";
+      $("restartScene").disabled = false;
+      $("hints").hidden = false;
+      $("hintChips").innerHTML = "";
+      [s[5], s[6]].forEach(p=>{
+        const c = document.createElement("button"); c.type="button"; c.className="phrase-chip en"; c.textContent = "💬 "+p;
+        c.addEventListener("click",()=>{ $("answer").value = p; $("answer").focus(); });
+        $("hintChips").appendChild(c);
+      });
+      partnerSay(s[2]);
+    }
+    function finishScene(){
+      const s = currentScene.data;
+      doneScenes.add(currentScene.cat+":"+s[0]);
+      const box = $("msgs"); const div = document.createElement("div"); div.className="summary";
+      div.innerHTML = "<h4>✓ 這個情境完成了！這次的實用句，點 🔊 多唸幾次：</h4>";
+      [s[5], s[6]].forEach(p=>{
+        const c = document.createElement("button"); c.type="button"; c.className="phrase-chip en"; c.textContent="🔊 "+p;
+        c.addEventListener("click",()=>speak(p,0.9)); div.appendChild(c);
+      });
+      const again = document.createElement("div"); again.style.marginTop="6px";
+      const b1=document.createElement("button"); b1.type="button"; b1.textContent="再練一次這個情境"; b1.addEventListener("click",()=>startScene(currentScene.data,currentScene.cat));
+      const b2=document.createElement("button"); b2.type="button"; b2.textContent="回情境列表挑下一個"; b2.style.marginLeft="8px"; b2.addEventListener("click",()=>{ renderScenes(); switchTab("scenes"); });
+      again.appendChild(b1); again.appendChild(b2); div.appendChild(again);
+      box.appendChild(div); box.scrollTop = box.scrollHeight;
+    }
+    function sendAnswer(){
+      if (!currentScene) return;
+      const ta = $("answer"); const text = ta.value.trim(); if (!text) return;
+      ta.value = ""; ta.style.height = "auto";
+      addMsg("YOU", text, "user");
+      addFix(text);
+      const s = currentScene.data;
+      setTimeout(()=>{
+        if (chatStep === 0){ partnerSay(REACTIONS[Math.floor(Math.random()*REACTIONS.length)]+" "+s[3]); chatStep = 1; }
+        else if (chatStep === 1){ partnerSay(s[4]); chatStep = 2; }
+        else if (chatStep === 2){ partnerSay(currentScene.cat==="iv" ? "Thank you, that's very clear. I appreciate your time today." : "That was fun! Thanks for chatting with me."); chatStep = 3; finishScene(); }
+        else { partnerSay("We already finished this one — pick another scenario, or restart this one to practice again."); }
+      }, 450);
+    }
+    /* ================= 分頁與按鈕 ================= */
+    function switchTab(name){
+      document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+      $("tab-words").hidden = name!=="words"; $("tab-scenes").hidden = name!=="scenes"; $("tab-chat").hidden = name!=="chat";
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+    document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+    $("prevDay").addEventListener("click",()=>{ viewOffset--; renderDay(); });
+    $("nextDay").addEventListener("click",()=>{ if(viewOffset<0){ viewOffset++; renderDay(); } });
+    $("todayBtn").addEventListener("click",()=>{ viewOffset=0; renderDay(); });
+    $("hideZh").addEventListener("change", renderWords);
+    $("speakAllWords").addEventListener("click",()=>{
+      if (!("speechSynthesis" in window)){ setSoundStatus("這個瀏覽器不支援朗讀，請改用 Safari 或 Chrome 開啟本頁。", "bad"); showSoundHelp(); return; }
+      unlockTTS(); pickVoice();
+      speechSynthesis.cancel();
+      /* 一樣要等 cancel 完成再排隊，不然手機上第一批會被取消掉 */
+      setTimeout(()=>{
+        let last = currentSet.words.length - 1;
+        currentSet.words.forEach((w,i)=>{
+          const u = new SpeechSynthesisUtterance(w[0]);
+          u.lang = "en-US"; if (enVoice) u.voice = enVoice; u.rate = 0.85; u.volume = 1;
+          if (i === 0) u.onstart = ()=>setSoundStatus("🔊 正在連續朗讀今日單字…", "ok");
+          speechSynthesis.speak(u);
+        });
+        /* 手機 Chrome 唸長串會自己暫停，每 10 秒喚醒一次直到唸完 */
+        const ticker = setInterval(()=>{
+          try {
+            if (!speechSynthesis.speaking && !speechSynthesis.pending){ clearInterval(ticker); return; }
+            speechSynthesis.resume();
+          } catch(e){ clearInterval(ticker); }
+        }, 10000);
+      }, 120);
+    });
+    /* ================= 聲音 / 麥克風檢查 ================= */
+    function diagRow(label, ok, detail){
+      return '<li>'+label+'：<span class="'+(ok?"ok":"bad")+'">'+(ok?"✓ 可以用":"✗ 不能用")+'</span>'+(detail?' <span style="color:var(--ink2)">'+detail+'</span>':"")+'</li>';
+    }
+    function runDiag(micOk, micDetail){
+      const list = $("diagList"); if (!list) return;
+      const hasTTS = "speechSynthesis" in window;
+      let voiceCount = 0;
+      if (hasTTS){ try { voiceCount = speechSynthesis.getVoices().length; } catch(e){} }
+      const SR0 = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let html = "";
+      html += diagRow("朗讀（聽）", hasTTS && voiceCount > 0, hasTTS ? (voiceCount > 0 ? "找到 "+voiceCount+" 個聲音" : "還沒載入聲音，點測試後再看一次") : "這個瀏覽器沒有朗讀功能");
+      html += diagRow("麥克風辨識（說）", !!SR0, SR0 ? "" : "App 內建瀏覽器多半不支援，請改用 Chrome 開啟");
+      if (micOk !== null && micOk !== undefined) html += diagRow("麥克風權限", micOk, micDetail || "");
+      list.innerHTML = html;
+    }
+    $("testSound").addEventListener("click", ()=>{
+      runDiag(null);
+      showSoundHelp();
+      if (!("speechSynthesis" in window)){ setSoundStatus("這個瀏覽器不支援朗讀，請改用 Safari 或 Chrome 開啟本頁。", "bad"); return; }
+      setSoundStatus("正在測試…請把音量開大、關閉靜音。", "");
+      speak("Hello! This is your English speaking practice. Can you hear me?", 0.95);
+      setTimeout(()=>runDiag(null), 1500);
+    });
+    $("toggleHelp").addEventListener("click", ()=>{
+      const h = $("soundHelp"); h.hidden = !h.hidden;
+      if (!h.hidden) runDiag(null);
+    });
+    $("testMic").addEventListener("click", async ()=>{
+      showSoundHelp();
+      const SR0 = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        runDiag(false, "這個瀏覽器不提供麥克風存取");
+        setSoundStatus("這個瀏覽器不提供麥克風存取，請改用 Safari 或 Chrome 開啟本頁。", "bad");
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+        stream.getTracks().forEach(t=>t.stop());
+        runDiag(true, SR0 ? "權限沒問題，可以到對話區按 🎤 講話" : "麥克風本身沒問題，但這個瀏覽器不能把聲音轉成文字");
+        setSoundStatus(SR0 ? "🎤 麥克風可以用！到「開始對話」挑一個情境，按 🎤 回答。" : "麥克風本身沒問題，但這個瀏覽器不支援語音辨識，請改用 Chrome 開啟，或先用打字練習。", SR0 ? "ok" : "bad");
+      } catch(err){
+        runDiag(false, "權限被拒絕，或被 App 擋下");
+        setSoundStatus("麥克風被擋下了：請到手機設定允許瀏覽器使用麥克風，或改用 Safari / Chrome 開啟本頁。", "bad");
+      }
+    });
+    $("sendBtn").addEventListener("click", sendAnswer);
+    $("answer").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); sendAnswer(); } });
+    $("answer").addEventListener("input", e=>{ e.target.style.height="auto"; e.target.style.height=Math.min(110, e.target.scrollHeight)+"px"; });
+    $("randomScene").addEventListener("click",()=>{
+      const all = currentSet.iv.map(s=>({s:s,c:"iv"})).concat(currentSet.dy.map(s=>({s:s,c:"dy"})));
+      const pick = all[Math.floor(Math.random()*all.length)];
+      startScene(pick.s, pick.c);
+    });
+    $("restartScene").addEventListener("click",()=>{ if(currentScene) startScene(currentScene.data, currentScene.cat); });
+    /* ================= 語音輸入 ================= */
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recog = null, listening = false;
+    if (SR){
+      recog = new SR(); recog.lang = "en-US"; recog.interimResults = false; recog.continuous = false;
+      recog.addEventListener("result", e=>{
+        $("answer").value = e.results[0][0].transcript;
+        $("answer").dispatchEvent(new Event("input"));
+        hideMicNote();
+      });
+      recog.addEventListener("end", ()=>{ listening=false; $("micBtn").classList.remove("listening"); $("micBtn").textContent="🎤"; });
+      recog.addEventListener("error", e=>{
+        listening = false; $("micBtn").classList.remove("listening"); $("micBtn").textContent = "🎤";
+        if (e.error === "not-allowed" || e.error === "service-not-allowed"){
+          showMicNote("麥克風被擋下了：請允許麥克風權限；如果是在 App 裡開啟，請改用 Safari 或 Chrome 開啟本頁再試。");
+        } else if (e.error === "audio-capture"){
+          showMicNote("抓不到麥克風的聲音：確認沒有其他 App 正在用麥克風，再按一次 🎤。");
+        } else if (e.error === "network"){
+          showMicNote("語音辨識需要網路連線，檢查網路後再按一次 🎤。");
+        } else if (e.error === "no-speech"){
+          showMicNote("沒有聽到聲音：離手機近一點、講大聲一點，一次講一整句，再按一次 🎤。");
+        } else if (e.error !== "aborted"){
+          showMicNote("語音辨識出問題（"+e.error+"），先用打字回答也可以。");
+        }
+      });
+    }
+    function showMicNote(t){ const n=$("micNote"); n.textContent=t; n.style.display="block"; }
+    function hideMicNote(){ $("micNote").style.display="none"; }
+    if (!SR){
+      /* 頁面一打開就先講清楚，避免使用者按了半天沒反應 */
+      setTimeout(()=>{ showMicNote("提示：你現在用的瀏覽器不支援麥克風辨識（App 內建瀏覽器很常見）。想用說的，請改用 Chrome 開啟本頁；打字回答也一樣能練。"); }, 0);
+    }
+    $("micBtn").addEventListener("click", async ()=>{
+      if (!currentScene){ showMicNote("先挑一個情境開始對話，再用麥克風回答。"); switchTab("scenes"); return; }
+      if (!SR){ showMicNote("這個瀏覽器不支援語音辨識（App 內建瀏覽器多半如此）。請改用 Chrome 開啟本頁，或先用打字練習，一樣有效。"); showSoundHelp(); return; }
+      if (listening){ try { recog.stop(); } catch(err){} return; }
+      /* 先用 getUserMedia 確認麥克風真的拿得到，拿不到就直接講原因，不要讓辨識無聲失敗 */
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+          stream.getTracks().forEach(t=>t.stop());
+        } catch(err){
+          showMicNote("麥克風權限被拒絕或被 App 擋下：請到手機設定允許麥克風，或改用 Safari / Chrome 開啟本頁。");
+          showSoundHelp(); return;
+        }
+      }
+      hideMicNote();
+      try { recog.start(); listening=true; $("micBtn").classList.add("listening"); $("micBtn").textContent="⏺"; } catch(err){}
+    });
+    renderDay();
+    </script>
+  </body>
+</html>
